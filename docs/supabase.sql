@@ -28,6 +28,7 @@ as $$ select exists (select 1 from public.gezinsleden where email = lower(auth.j
 revoke all on public.gezinsleden, public.planner from anon;
 revoke execute on function public.is_gezinslid() from anon, public;
 grant execute on function public.is_gezinslid() to authenticated;
+grant usage on schema public to authenticated;
 grant select on public.gezinsleden to authenticated;
 grant select, insert, update on public.planner to authenticated;
 
