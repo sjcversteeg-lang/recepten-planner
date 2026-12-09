@@ -141,7 +141,7 @@ hoeveelheden van het recept eraf. Zo blijven restjes vanzelf staan.
 
 `js/store.js` bewaart altijd in localStorage (werkt offline) en, als `js/config.js` is ingevuld en je bent
 ingelogd, ook in Supabase via `js/cloud.js`. Eén rij `planner` (id `gezin`) met alle gegevens behalve de
-recepten uit recepten.json, plus volgnummer `rev` tegen gelijktijdig overschrijven. Toegang via e-mailcode en
+recepten uit recepten.json, plus volgnummer `rev` tegen gelijktijdig overschrijven. Toegang via inloglink per e-mail en
 Row Level Security op de tabel `gezinsleden`. Uitleg, instellen en hervatten: [SUPABASE.md](SUPABASE.md),
 tabellen en regels: [supabase.sql](supabase.sql).
 

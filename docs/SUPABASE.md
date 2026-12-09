@@ -16,12 +16,9 @@ Zonder Supabase werkt de app zoals eerder: alles alleen op het eigen apparaat.
    - Open [docs/supabase.sql](supabase.sql) op GitHub, klik rechtsboven op het kopieer-icoon en plak alles in het vak.
    - Vervang onderaan `bas@voorbeeld.nl` en `inge@voorbeeld.nl` door de echte e-mailadressen (kleine letters). Voeg een regel toe voor Pien en Maup als zij ook inloggen, bijvoorbeeld `('pien@...'),`.
    - Klik **Run**. Je ziet *Success. No rows returned*.
-4. Links: **Authentication** → **Emails** (of *Email Templates*). Doe dit bij **Magic link** én bij **Confirm signup**:
-   zet onder de bestaande tekst de regel `<p>Je code: {{ .Token }}</p>` en klik **Save**.
-   Zo krijg je een code die je in de app intikt; dat werkt ook als de app op het beginscherm van de telefoon staat.
-5. Links: **Authentication** → **URL Configuration**. Zet *Site URL* op
+4. Links: **Authentication** → **URL Configuration**. Zet *Site URL* op
    `https://sjcversteeg-lang.github.io/recepten-planner/` en klik **Save**.
-6. Klik bovenaan op **Connect** (of **Project Settings** → **API Keys**) en kopieer:
+5. Klik bovenaan op **Connect** (of **Project Settings** → **API Keys**) en kopieer:
    - de **Project URL** (`https://…supabase.co`)
    - de **publishable key** (begint met `sb_publishable_`, bij oudere projecten heet hij *anon public*).
    Stuur die twee naar Claude in de projectchat, of zet ze zelf in `js/config.js`.
@@ -29,13 +26,15 @@ Zonder Supabase werkt de app zoals eerder: alles alleen op het eigen apparaat.
 
 ## Inloggen (elk apparaat één keer)
 
-Open de app. Je ziet *Inloggen*: vul je e-mailadres in, tik **Stuur code**, tik de code uit de e-mail in.
+Open de app. Je ziet *Inloggen*: vul je e-mailadres in en tik **Stuur inloglink**. Open de e-mail **op hetzelfde apparaat**
+en tik op de link; de app gaat open en je bent ingelogd. (Staat de app op het beginscherm van een iPhone, dan opent de link
+in Safari. Log dan ook in Safari in, of gebruik de app voortaan via Safari.)
 De eerste die inlogt neemt de planning van zijn apparaat mee naar de gedeelde opslag. Wie daarna inlogt
 krijgt de gedeelde planning; wat er eerder op dat apparaat stond blijft bewaard onder
 *Instellingen → Gedeelde opslag → Oude gegevens van dit apparaat*.
 
 Supabase verstuurt zonder eigen mailserver maar een paar e-mails per uur. Log dus apparaat voor apparaat in;
-zie je *Te veel codes aangevraagd*, wacht dan een uur.
+zie je *Te veel inlogmails aangevraagd*, wacht dan een uur.
 
 ## Iemand toevoegen of weghalen
 

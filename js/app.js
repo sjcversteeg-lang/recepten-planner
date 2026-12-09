@@ -1,6 +1,6 @@
 // Schermen van de app. Elk scherm is een functie die HTML teruggeeft en daarna
 // de knoppen koppelt. De adresbalk (#/week, #/recept/<id>, …) bepaalt welk scherm.
-import { db, laad, bewaar, exporteer, importeer, wisAlles, normaliseerRecept, sync, ververs, inloggenCode, inloggen, uitloggen, reserve, bijMelding, bijWijziging } from './store.js';
+import { db, laad, bewaar, exporteer, importeer, wisAlles, normaliseerRecept, sync, ververs, inloggenCode, uitloggen, reserve, bijMelding, bijWijziging } from './store.js';
 import * as L from './logic.js';
 
 const app = document.getElementById('app');
@@ -774,39 +774,27 @@ function syncTekst() {
 }
 
 function schermInloggen() {
-  const email = sessionStorage.getItem('inlogEmail') || '';
-  const stap2 = sessionStorage.getItem('inlogStap') === 'code';
+  const verstuurd = sessionStorage.getItem('inlogVerstuurd');
   return {
     html: `<header class="kop"><div><p class="boven">Gedeelde opslag</p><h1>Inloggen</h1></div></header>
       <p class="hint">Log één keer in op elk apparaat. Daarna ziet iedereen dezelfde planning, boodschappen en voorraad.</p>
-      <label class="veld"><span>Je e-mailadres</span><input class="invoer" id="email" type="email" autocomplete="email" value="${esc(email)}" ${stap2 ? 'readonly' : ''}></label>
-      ${stap2 ? `<label class="veld"><span>Code uit de e-mail</span><input class="invoer" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
-        <div class="knoprij"><button class="knop zwart" id="inloggen">Inloggen</button><button class="knop" id="anders">Ander adres</button></div>`
-        : '<div class="knoprij"><button class="knop zwart" id="stuur">Stuur code</button></div>'}
+      ${verstuurd ? `<div class="notitie">We hebben een e-mail gestuurd naar <strong>${esc(verstuurd)}</strong>.
+        Open die mail <strong>op dit apparaat</strong> en tik op de link. De app gaat dan open en je bent ingelogd.</div>
+        <div class="knoprij"><button class="knop" id="anders">Opnieuw versturen of ander adres</button></div>`
+      : `<label class="veld"><span>Je e-mailadres</span><input class="invoer" id="email" type="email" autocomplete="email"></label>
+        <div class="knoprij"><button class="knop zwart" id="stuur">Stuur inloglink</button></div>`}
       <div class="knoprij"><a class="knop" id="nunniet" href="#/week">Nu niet</a></div>
       <p class="hint" id="melding">${sync.status === 'geen-lid' ? esc(syncTekst()) : ''}</p>`,
     koppel() {
       const meld = t => { app.querySelector('#melding').textContent = t; };
       on('#nunniet', 'click', () => sessionStorage.setItem('inlogOverslaan', '1'));
-      on('#anders', 'click', () => { sessionStorage.removeItem('inlogStap'); render(); });
+      on('#anders', 'click', () => { sessionStorage.removeItem('inlogVerstuurd'); render(); });
       on('#stuur', 'click', async (e, el) => {
         const adres = app.querySelector('#email').value.trim().toLowerCase();
         if (!/^\S+@\S+\.\S+$/.test(adres)) return meld('Vul een e-mailadres in.');
         el.disabled = true;
-        try { await inloggenCode(adres); sessionStorage.setItem('inlogEmail', adres); sessionStorage.setItem('inlogStap', 'code'); render(); }
+        try { await inloggenCode(adres); sessionStorage.setItem('inlogVerstuurd', adres); render(); }
         catch (err) { meld(err.message); el.disabled = false; }
-      });
-      on('#inloggen', 'click', async (e, el) => {
-        const code = app.querySelector('#code').value.replace(/\D/g, '');
-        if (code.length < 6) return meld('Vul de code uit de e-mail in.');
-        el.disabled = true;
-        try {
-          await inloggen(email, code);
-          sessionStorage.removeItem('inlogStap');
-          if (sync.status === 'geen-lid') { render(); return; }
-          toast(sync.status === 'gedeeld' ? 'Ingelogd. De planning wordt nu gedeeld.' : syncTekst());
-          location.hash = '#/week';
-        } catch (err) { meld(err.message); el.disabled = false; }
       });
     },
   };
@@ -856,8 +844,11 @@ document.addEventListener('visibilitychange', kijkVoorNieuws);
 window.addEventListener('online', kijkVoorNieuws);
 setInterval(kijkVoorNieuws, 60000);
 
+const vanInloglink = /access_token=/.test(location.hash);
 laad().then(() => {
   if (/^#(access_token|error)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/week');
+  if (vanInloglink || sync.status !== 'uitgelogd') sessionStorage.removeItem('inlogVerstuurd');
+  if (vanInloglink) toast(sync.status === 'gedeeld' ? 'Ingelogd. De planning wordt nu gedeeld.' : syncTekst());
   if (sync.status === 'uitgelogd' && !sessionStorage.getItem('inlogOverslaan')) location.hash = '#/inloggen';
   render();
 }).catch(err => {

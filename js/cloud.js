@@ -19,7 +19,7 @@ async function sb() {
       document.head.appendChild(s);
     });
   }
-  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
   return client;
 }
 
@@ -33,7 +33,7 @@ export async function stuurCode(email) {
   const { error } = await (await sb()).auth.signInWithOtp({
     email, options: { emailRedirectTo: location.origin + location.pathname },
   });
-  if (error) throw new Error(error.status === 429 ? 'Te veel codes aangevraagd. Wacht een uur of gebruik de laatste code.' : error.message);
+  if (error) throw new Error(error.status === 429 ? 'Te veel inlogmails aangevraagd. Wacht een uur of gebruik de laatste mail.' : error.message);
 }
 
 export async function controleerCode(email, code) {

@@ -2,6 +2,11 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.7.1] – 2026-12-09
+
+### Gewijzigd
+- Inloggen gaat met een link in de e-mail in plaats van een code. Het gratis Supabase-plan laat de e-mailtekst niet aanpassen, dus een code kon niet. Stap *e-mailtemplates* uit docs/SUPABASE.md is vervallen.
+
 ## [0.7.0] – 2026-12-09
 
 Het hele gezin deelt dezelfde gegevens, op verzoek van Bas: plannen op de laptop, koken met de telefoon.
