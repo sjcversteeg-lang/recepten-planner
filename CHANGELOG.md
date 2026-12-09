@@ -2,6 +2,22 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.8.2] – 2026-12-09
+
+Wijzigingen die Bas in de Google Drive-recepten had gemaakt, staan nu ook in de app (recepten.json). Alle Drive-docs die na het uploaden zijn aangepast, zijn nagelopen.
+
+### Gewijzigd
+- *Broodje hamburger*: 625 g half-om-half voor 5 burgers, toppings (tomaat, ijsbergsla, spek, cheddar), saus en ingelegde uien; eieren en rundergehakt eruit.
+- *Snijbonenkorma met gekookt ei*: 5 eieren in plaats van vegetarische kipstukjes, met rijst.
+- *Moussaka*: 4 aubergines, groot blikje tomatenpuree, salade erbij (ijsbergsla, paprika, olijven, feta).
+- *Geroosterde bloemkool met linzendahl*: 5 personen, naanbrood, boemboe met staafmixer, oven 220 °C.
+- *Paella*: saffraan moet gekocht worden (niet meer uit de voorraadkast).
+- *Bami*, *Broccoli met pasta en pesto*, *Oosterse witlof*: volledige recepten uit Drive (stonden alleen als naam of half in de app).
+
+### Toegevoegd
+- *Bami met vega kipstukjes* (stond alleen in Drive).
+- docs/RECEPTEN-SYNC.md: zo komen Drive-wijzigingen voortaan in de app.
+
 ## [0.8.1] – 2026-12-09
 
 ### Gewijzigd
