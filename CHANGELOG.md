@@ -2,6 +2,18 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.8.0] – 2026-12-09
+
+Meer variatie in het weekvoorstel, op verzoek van Bas ("we krijgen vaak dezelfde recepten").
+
+### Gewijzigd
+- Het voorstel kiest niet meer steeds het recept met de hoogste score. De app loot tussen alle recepten die goed genoeg scoren (hoogstens 25 punten onder de beste); een hogere score geeft een grotere kans. Alle regels (weekmix, niet herhalen binnen 2 weken, groente 1x per week, max. 1 nieuw recept) blijven gelden.
+- Voetbal weegt minder zwaar: snel recept + 20 (was + 30). Een recept zonder bekende bereidingstijd telt niet meer als langzaam; alleen recepten van meer dan 45 minuten krijgen − 20.
+- Bereidingstijd geschat voor de 42 recepten die nog geen tijd hadden (in `data/recepten.json`, vermeld onder *afgeleid*; graag controleren).
+
+### Waarom
+Een simulatie van 8 weken liet zien dat maar ongeveer 38 van de 90 hoofdgerechten voorbijkwamen; op voetbaldagen dongen maar zo'n 12 recepten mee (vlees: alleen Ore-are en Kip madras). Na deze versie zijn dat er ongeveer 45 van de 48 vrije avonden in 8 weken, en geen gerecht komt vaker dan om de 3 à 4 weken terug.
+
 ## [0.7.1] – 2026-12-09
 
 ### Gewijzigd

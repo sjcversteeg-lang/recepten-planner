@@ -102,7 +102,9 @@ stuks, tenen, blikken op halven naar boven, grammen en milliliters op 5, lepels 
 
 ## Regels
 
-**Voorstel** (`maakVoorstel` in logic.js), per lege dag (of per dag via *Ander voorstel*), hoogste score wint:
+**Voorstel** (`maakVoorstel` in logic.js), per lege dag (of per dag via *Ander voorstel*). Elk recept krijgt een score; de app loot daarna
+tussen alle recepten die hoogstens 25 punten onder de beste zitten (`VOORSTEL_MARGE`, `kiesGewogen`), hoe hoger
+de score hoe groter de kans. Zo wint niet steeds hetzelfde recept (v0.8):
 - dagen met een vast recept (vrijdag kippenbout) worden bij een nieuwe week al ingevuld
 - nooit een recept dat in de 14 dagen voor de week gegeten is (geschiedenis) of op het menu stond
   (`NIET_HERHALEN_DAGEN`, `recentGegeten`); het vaste recept van vrijdag valt hier niet onder
@@ -117,10 +119,11 @@ stuks, tenen, blikken op halven naar boven, grammen en milliliters op 5, lepels 
 - + aantal dagen sinds laatst gegeten (max 60); nog nooit gegeten telt als 60
 - − 100 als het recept korter geleden is gegeten dan de ingestelde frequentie
 - + 25 per product uit de aanbieding in naam of ingrediënten; + 10 per seizoensgroente van die maand
-- voetbal: + 30 als het recept snel is (vinkje *snel* of max. 30 min), anders − 20
+- voetbal (`voetbalPunten`): + 20 als het recept snel is (vinkje *snel* of max. 30 min), − 20 als het langer dan
+  45 min duurt, 0 als de tijd onbekend is of 31–45 min
 - kok is een kind: + 40 als dat kind een ster gaf (kan ik maken), + 15 als een ander kind een ster gaf, anders − 10
 - + 5 per hartje (vind ik lekker)
-- + 5 als het recept meer dan alleen een naam heeft; + een beetje toeval
+- + 5 als het recept meer dan alleen een naam heeft
 - hoogstens één nieuw recept per week, met − 20 zodat bekende recepten voorgaan
 
 **Boodschappenlijst** (`boodschappen`): ingrediënten met dezelfde naam en eenheid worden opgeteld.
