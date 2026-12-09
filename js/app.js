@@ -1,6 +1,6 @@
 // Schermen van de app. Elk scherm is een functie die HTML teruggeeft en daarna
 // de knoppen koppelt. De adresbalk (#/week, #/recept/<id>, …) bepaalt welk scherm.
-import { db, laad, bewaar, exporteer, importeer, wisAlles, normaliseerRecept } from './store.js';
+import { db, laad, bewaar, exporteer, importeer, wisAlles, normaliseerRecept, sync, ververs, inloggenCode, inloggen, uitloggen, reserve, bijMelding, bijWijziging } from './store.js';
 import * as L from './logic.js';
 
 const app = document.getElementById('app');
@@ -314,8 +314,8 @@ function schermRecept(id) {
         <button data-rt="bereiding" class="${receptTab.tab === 'bereiding' ? 'aan' : ''}">Bereiding</button>
       </div>
       ${receptTab.tab === 'ingredienten' ? ingr : stappen + varianten}
-      ${r.in_app_toegevoegd ? `<div class="notitie"><strong>Zelf toegevoegd</strong> op ${esc(L.kortDatum(L.vanKey(r.in_app_toegevoegd)))}. Dit recept staat nu alleen op dit apparaat.
-        Tik <em>Doorgeven</em> en plak de tekst in de projectchat met Claude; dan komt het in de receptendatabase en op alle telefoons.
+      ${r.in_app_toegevoegd ? `<div class="notitie"><strong>Zelf toegevoegd</strong> op ${esc(L.kortDatum(L.vanKey(r.in_app_toegevoegd)))}. ${sync.status === 'gedeeld' ? 'Het gezin ziet dit recept ook.' : 'Dit recept staat nu alleen op dit apparaat.'}
+        Tik <em>Doorgeven</em> en plak de tekst in de projectchat met Claude; dan komt het vast in de receptendatabase.
         <div class="knoprij"><a class="knop smal" href="#/recept-aanpassen/${encodeURIComponent(id)}">Aanpassen</a>
         <button class="knop" id="doorgeven">Doorgeven</button>
         <button class="knop smal" id="weg" aria-label="Verwijderen">${ICON.prullenbak}</button></div></div>` : ''}
@@ -715,8 +715,14 @@ function schermInstellingen() {
       <label class="veld"><span>Bij voetbal zonder tijd</span><input type="time" id="tijdV" value="${esc(i.etenstijdVoetbal)}"></label>
       <p class="hint">Bij voetbal eten we ${esc(i.eetDuur)} minuten voor de tijd uit de vaste week (bijv. "Maup 17:30" wordt eten om 17:00).</p>
 
+      <p class="sectie">Gedeelde opslag</p>
+      <p class="hint">${esc(syncTekst())}</p>
+      <div class="knoprij">${['uitgelogd', 'geen-lid'].includes(sync.status) ? '<a class="knop" href="#/inloggen">Inloggen</a>' : ''}
+        ${sync.email ? '<button class="knop" id="uitloggen">Uitloggen</button>' : ''}
+        ${reserve() ? '<button class="knop" id="reserve">Oude gegevens van dit apparaat</button>' : ''}</div>
+
       <p class="sectie">Gegevens</p>
-      <p class="hint">Deze versie bewaart alles op dit apparaat, in deze browser. Maak af en toe een back-up. Met een back-up kun je de gegevens ook naar een ander apparaat overzetten.</p>
+      <p class="hint">${sync.status === 'gedeeld' ? 'Maak af en toe een back-up. Die bevat alles van het hele gezin.' : 'Zonder gedeelde opslag staat alles alleen op dit apparaat, in deze browser. Maak af en toe een back-up.'}</p>
       <div class="knoprij"><button class="knop" id="export">Back-up maken</button>
         <label class="knop" style="cursor:pointer">Back-up terugzetten<input type="file" id="import" accept="application/json,.json" hidden></label></div>
       <div class="knoprij"><button class="knop rood" id="wis">Alles wissen</button></div>
@@ -749,7 +755,59 @@ function schermInstellingen() {
         const f = el.files[0]; if (!f) return;
         try { importeer(await f.text()); toast('Back-up teruggezet.'); render(); } catch (err) { toast(err.message || 'Dit bestand kan ik niet lezen.'); }
       });
-      on('#wis', 'click', async () => { if (confirm('Echt alles wissen? Maak eerst een back-up.')) { await wisAlles(); toast('Alles gewist.'); render(); } });
+      on('#uitloggen', 'click', async () => { await uitloggen(); toast('Uitgelogd. Dit apparaat deelt niet meer.'); render(); });
+      on('#reserve', 'click', () => download(`recepten-planner-oud-apparaat-${L.vandaagKey()}.json`, reserve()));
+      on('#wis', 'click', async () => { if (confirm(sync.status === 'gedeeld' ? 'Echt alles wissen, voor het hele gezin? Maak eerst een back-up.' : 'Echt alles wissen? Maak eerst een back-up.')) { await wisAlles(); toast('Alles gewist.'); render(); } });
+    },
+  };
+}
+
+// ================= INLOGGEN =================
+function syncTekst() {
+  return {
+    lokaal: 'Niet ingesteld: alles staat alleen op dit apparaat.',
+    uitgelogd: 'Log in om de planning met het gezin te delen.',
+    'geen-lid': `${sync.email} hoort (nog) niet bij het gezin. Vraag Bas om dit adres toe te voegen.`,
+    gedeeld: `Gedeeld met het gezin. Ingelogd als ${sync.email}.`,
+    offline: 'Geen verbinding met de gedeelde opslag. Je wijzigingen worden verstuurd zodra die er weer is.',
+  }[sync.status];
+}
+
+function schermInloggen() {
+  const email = sessionStorage.getItem('inlogEmail') || '';
+  const stap2 = sessionStorage.getItem('inlogStap') === 'code';
+  return {
+    html: `<header class="kop"><div><p class="boven">Gedeelde opslag</p><h1>Inloggen</h1></div></header>
+      <p class="hint">Log één keer in op elk apparaat. Daarna ziet iedereen dezelfde planning, boodschappen en voorraad.</p>
+      <label class="veld"><span>Je e-mailadres</span><input class="invoer" id="email" type="email" autocomplete="email" value="${esc(email)}" ${stap2 ? 'readonly' : ''}></label>
+      ${stap2 ? `<label class="veld"><span>Code uit de e-mail</span><input class="invoer" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
+        <div class="knoprij"><button class="knop zwart" id="inloggen">Inloggen</button><button class="knop" id="anders">Ander adres</button></div>`
+        : '<div class="knoprij"><button class="knop zwart" id="stuur">Stuur code</button></div>'}
+      <div class="knoprij"><a class="knop" id="nunniet" href="#/week">Nu niet</a></div>
+      <p class="hint" id="melding">${sync.status === 'geen-lid' ? esc(syncTekst()) : ''}</p>`,
+    koppel() {
+      const meld = t => { app.querySelector('#melding').textContent = t; };
+      on('#nunniet', 'click', () => sessionStorage.setItem('inlogOverslaan', '1'));
+      on('#anders', 'click', () => { sessionStorage.removeItem('inlogStap'); render(); });
+      on('#stuur', 'click', async (e, el) => {
+        const adres = app.querySelector('#email').value.trim().toLowerCase();
+        if (!/^\S+@\S+\.\S+$/.test(adres)) return meld('Vul een e-mailadres in.');
+        el.disabled = true;
+        try { await inloggenCode(adres); sessionStorage.setItem('inlogEmail', adres); sessionStorage.setItem('inlogStap', 'code'); render(); }
+        catch (err) { meld(err.message); el.disabled = false; }
+      });
+      on('#inloggen', 'click', async (e, el) => {
+        const code = app.querySelector('#code').value.replace(/\D/g, '');
+        if (code.length < 6) return meld('Vul de code uit de e-mail in.');
+        el.disabled = true;
+        try {
+          await inloggen(email, code);
+          sessionStorage.removeItem('inlogStap');
+          if (sync.status === 'geen-lid') { render(); return; }
+          toast(sync.status === 'gedeeld' ? 'Ingelogd. De planning wordt nu gedeeld.' : syncTekst());
+          location.hash = '#/week';
+        } catch (err) { meld(err.message); el.disabled = false; }
+      });
     },
   };
 }
@@ -765,6 +823,7 @@ const ROUTES = [
   [/^#\/lijsten/, schermLijsten, 'boodschappen'],
   [/^#\/voorraad/, schermVoorraad, 'voorraad'],
   [/^#\/instellingen/, schermInstellingen, 'week'],
+  [/^#\/inloggen/, schermInloggen, 'week'],
 ];
 
 let vorigeHash = null;
@@ -781,6 +840,26 @@ function render() {
 }
 
 window.addEventListener('hashchange', render);
-laad().then(render).catch(err => {
+bijMelding(toast);
+bijWijziging(render);
+
+// Wijzigingen van andere apparaten ophalen: als de app weer in beeld komt, en elke minuut.
+// Niet terwijl iemand iets aan het invullen is.
+async function kijkVoorNieuws() {
+  if (document.hidden) return;
+  if (await ververs()) {
+    const typt = document.activeElement?.matches('input, textarea, select');
+    if (!typt && !/^#\/(recept-nieuw|recept-aanpassen|inloggen)/.test(location.hash)) render();
+  }
+}
+document.addEventListener('visibilitychange', kijkVoorNieuws);
+window.addEventListener('online', kijkVoorNieuws);
+setInterval(kijkVoorNieuws, 60000);
+
+laad().then(() => {
+  if (/^#(access_token|error)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/week');
+  if (sync.status === 'uitgelogd' && !sessionStorage.getItem('inlogOverslaan')) location.hash = '#/inloggen';
+  render();
+}).catch(err => {
   app.innerHTML = `<p class="leeg-staat">Er ging iets mis bij het laden: ${esc(err.message)}</p>`;
 });

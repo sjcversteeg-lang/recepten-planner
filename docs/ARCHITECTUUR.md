@@ -11,7 +11,10 @@ index.html            Opbouw van de pagina + tabbalk onderin
 css/style.css         Stijl (wit, grijze vlakken, zwart, één groen accent; zie ontwerp-mockups)
 js/app.js             Alle schermen + de router (adresbalk #/week, #/recept/<id>, …)
 js/logic.js           Rekenwerk zonder scherm: datums, voorstel, boodschappenlijst, voorraad
-js/store.js           Opslag: laden, bewaren, back-up. Enige plek die localStorage aanraakt
+js/store.js           Opslag: laden, bewaren, back-up, delen. Enige plek die localStorage aanraakt
+js/cloud.js           Gedeelde opslag in Supabase (inloggen, lezen, schrijven); alleen via store.js
+js/config.js          Supabase project-URL en publishable key (leeg = alleen dit apparaat)
+js/vendor/            Vaste kopie van de Supabase-bibliotheek
 data/recepten.json    De receptendatabase (schema_versie 2), bron voor nieuwe recepten
 manifest.webmanifest  Zodat de app op het beginscherm van een telefoon kan
 ```
@@ -134,15 +137,16 @@ zet `laatst` op de week.
 **Voorraad**: *Boodschappen zijn binnen* telt het gekochte op bij de voorraad; *Gekookt* trekt de
 hoeveelheden van het recept eraf. Zo blijven restjes vanzelf staan.
 
-## Volgende stap: gedeelde gegevens
+## Gedeelde gegevens (v0.7)
 
-Versie 0.1 bewaart per apparaat. Voor gedeelde gegevens tussen alle telefoons en computers is het
-plan **Supabase** (gratis tier, database + inloggen, werkt direct vanuit een statische site):
+`js/store.js` bewaart altijd in localStorage (werkt offline) en, als `js/config.js` is ingevuld en je bent
+ingelogd, ook in Supabase via `js/cloud.js`. Eén rij `planner` (id `gezin`) met alle gegevens behalve de
+recepten uit recepten.json, plus volgnummer `rev` tegen gelijktijdig overschrijven. Toegang via e-mailcode en
+Row Level Security op de tabel `gezinsleden`. Uitleg, instellen en hervatten: [SUPABASE.md](SUPABASE.md),
+tabellen en regels: [supabase.sql](supabase.sql).
 
-1. Bas maakt een gratis account op supabase.com en een project "recepten-planner".
-2. Eén tabel `gezin_data` met één rij per gezin (JSON-kolom), beveiligd met inloggen via e-mail-link (Row Level Security).
-3. `js/store.js` krijgt `laad()`/`bewaar()` die naar Supabase lezen en schrijven; de rest van de app blijft gelijk.
-4. De Supabase "anon key" en project-URL mogen in de code (ze zijn bedoeld voor publiek gebruik); de beveiliging zit in de tabelregels.
+Extra localStorage-sleutels: `receptenplanner.cloud` (`{ rev, wacht }`) en `receptenplanner.reserve`
+(gegevens van dit apparaat die door de gedeelde versie zijn vervangen).
 
 Overige ideeën voor later: agenda "Gezin" automatisch lezen, AH-aanbiedingen ophalen,
 recept aanpassen aan de kok, vragen stellen aan de app, ideeën van Maup uit de ideeënkist.

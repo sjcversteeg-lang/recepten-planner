@@ -2,6 +2,21 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.7.0] – 2026-12-09
+
+Het hele gezin deelt dezelfde gegevens, op verzoek van Bas: plannen op de laptop, koken met de telefoon.
+
+### Toegevoegd
+- Gedeelde opslag in Supabase (gratis, EU). Weekmenu, boodschappenlijsten, voorraad, eetgeschiedenis, hartjes en sterren, instellingen en zelf ingevoerde recepten zijn op elk apparaat hetzelfde.
+- Inlogscherm met e-mailcode. Alleen e-mailadressen van het gezin hebben toegang (Row Level Security).
+- De eerste die inlogt neemt de planning van zijn apparaat mee. Wat op een ander apparaat stond blijft te downloaden via *Instellingen → Gedeelde opslag*.
+- De app haalt wijzigingen van anderen op bij openen, bij terugkomen in beeld en elke minuut. Zonder internet werkt hij door en verstuurt hij later.
+- Instellen, iemand toevoegen en hervatten na een pauze: docs/SUPABASE.md.
+
+### Gewijzigd
+- *Alles wissen* wist bij gedeelde opslag voor het hele gezin (de vraag zegt dat nu).
+- Zonder ingevulde js/config.js werkt de app zoals v0.6: alles op het apparaat zelf.
+
 ## [0.6.0] – 2026-12-09
 
 De week begint op vrijdag, op verzoek van Bas.
