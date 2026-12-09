@@ -4,7 +4,7 @@
 // kunnen aansluiten zonder de rest van de app te veranderen. Zie docs/ARCHITECTUUR.md.
 
 const SLEUTEL = 'receptenplanner.v1';
-export const DATA_VERSIE = 2;
+export const DATA_VERSIE = 3;
 
 export const db = { data: null };
 
@@ -31,8 +31,9 @@ export function standaardInstellingen() {
       6: { kok: 'Bas', vrij: null, voetbal: false, voetbalTekst: '' },
       7: { kok: 'Bas', vrij: null, voetbal: false, voetbalTekst: '' },
     },
-    // De week loopt van de bezorgdag tot en met de dag ervoor. Plannen op dinsdag, bezorgen op woensdag.
-    weekStart: 3,
+    // Eerste dag van de week (1 = maandag … 7 = zondag). De week loopt tot en met de dag ervoor.
+    // Sinds v0.6 standaard vrijdag (wens Bas); in te stellen bij Instellingen.
+    weekStart: 5,
     // Weekmix: zoveel avonden per soort gerecht.
     weekMix: { vis: 1, vlees: 3, vegetarisch: 3 },
     etenstijd: '18:00',
@@ -100,6 +101,12 @@ function vulAan(data) {
     if (data.instellingen.dagen[5] && !data.instellingen.dagen[5].vastRecept) data.instellingen.dagen[5].vastRecept = st.dagen[5].vastRecept;
     for (const v of data.voorraad) if (v.plek === 'la') v.plek = v.eenheid === 'flesje' ? 'garage' : 'kast';
     data.versie = 2;
+  }
+  if (data.versie < 3) {
+    // Versie 3 (v0.6, wens Bas): de week begint op vrijdag in plaats van woensdag.
+    // Al geplande dagen schuiven mee naar de nieuwe week, zie week() in logic.js.
+    data.instellingen.weekStart = standaardInstellingen().weekStart;
+    data.versie = 3;
   }
   return data;
 }

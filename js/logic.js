@@ -16,7 +16,7 @@ export function vanKey(key) {
 export function plusDagen(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 export function weekdag(d) { return ((d.getDay() + 6) % 7) + 1; } // 1 = maandag
 export function maandagVan(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return plusDagen(x, 1 - weekdag(x)); }
-// Een week loopt van de bezorgdag (standaard woensdag) tot en met de dag ervoor.
+// Een week loopt van de eerste dag (instellingen.weekStart, standaard vrijdag) tot en met de dag ervoor.
 export function weekStartVan(data, d) {
   const start = Number(data.instellingen.weekStart) || 1;
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -124,12 +124,23 @@ export const LIKES_VOOR_VAST = 4;
 export function isNieuw(data, r) { return !!r.nieuw && wieLekker(data, r.id).length < LIKES_VOOR_VAST; }
 
 // ---------- Weken ----------
+// Een dag die al in een andere week staat (bijv. van voor het wijzigen van de eerste dag van de week).
+// Zo raakt er niets kwijt als de week ineens op een andere dag begint.
+function bestaandeDag(data, datumKey) {
+  for (const w of Object.values(data.weken)) {
+    const dag = w.dagen?.[datumKey];
+    if (dag) return dag;
+  }
+  return null;
+}
 export function week(data, startKey) {
   if (!data.weken[startKey]) {
     const start = vanKey(startKey);
     const dagen = {};
     for (let i = 0; i < 7; i++) {
       const d = plusDagen(start, i);
+      const oud = bestaandeDag(data, dagKey(d));
+      if (oud) { dagen[dagKey(d)] = { ...oud }; continue; }
       const s = data.instellingen.dagen[weekdag(d)] || {};
       const vast = s.vastRecept && recept(data, s.vastRecept) ? s.vastRecept : null;
       dagen[dagKey(d)] = { recept: vast, kok: s.kok || null, voetbal: !!s.voetbal, voetbalTekst: s.voetbal ? s.voetbalTekst || '' : '', notitie: '' };

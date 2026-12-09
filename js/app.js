@@ -34,7 +34,7 @@ function toast(tekst) {
 function opslaan() { bewaar(); }
 function on(sel, ev, fn, root = app) { root.querySelectorAll(sel).forEach(el => el.addEventListener(ev, e => fn(e, el))); }
 
-// Een week begint op de bezorgdag (standaard woensdag), zie instellingen.weekStart.
+// Een week begint op de eerste dag van de week (standaard vrijdag), zie instellingen.weekStart.
 function huidigeWeek() {
   const m = /week=(\d{4}-\d{2}-\d{2})/.exec(location.hash);
   return m ? L.weekStartKey(D(), L.vanKey(m[1])) : L.weekStartKey(D());
@@ -692,7 +692,7 @@ function schermInstellingen() {
         <div class="twee"><label class="vink"><input type="checkbox" data-voetbal="${d}" ${i.dagen[d].voetbal ? 'checked' : ''}> Voetbal</label>
         <input class="invoer" data-voetbaltekst="${d}" placeholder="wie en hoe laat" value="${esc(i.dagen[d].voetbalTekst || '')}"></div>
         <select class="invoer" data-vast="${d}"><option value="">Geen vast gerecht</option>${recepten.map(r => `<option value="${esc(r.id)}" ${i.dagen[d].vastRecept === r.id ? 'selected' : ''}>Vast: ${esc(r.naam)}</option>`).join('')}</select></div>`).join('')}
-      <label class="veld"><span>De week begint op (bezorgdag)</span><select id="weekStart">${[1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}" ${Number(i.weekStart) === d ? 'selected' : ''}>${L.DAGNAMEN[d]}</option>`).join('')}</select></label>
+      <label class="veld"><span>Eerste dag van de week</span><select id="weekStart">${[1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}" ${Number(i.weekStart) === d ? 'selected' : ''}>${L.DAGNAMEN[d]}</option>`).join('')}</select></label>
 
       <p class="sectie">Weekmix</p>
       <p class="hint">Zoveel avonden per soort gerecht kiest het voorstel.</p>
