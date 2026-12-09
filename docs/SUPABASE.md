@@ -53,7 +53,7 @@ via de knop; maak daarom af en toe een back-up (*Instellingen → Back-up maken*
 ## Beveiliging
 
 - Alleen e-mailadressen in de tabel `gezinsleden` kunnen lezen en schrijven (Row Level Security).
-  Iemand anders kan wel een code aanvragen, maar ziet niets en kan niets bewaren.
+  Iemand anders kan wel een inloglink aanvragen, maar ziet niets en kan niets bewaren.
 - De project-URL en de publishable key staan openbaar in `js/config.js`; dat is zo bedoeld, de regels in de database beschermen de gegevens.
 - In de database staan alleen planning, voorraad, lijsten, instellingen en eigen recepten. Geen AH-wachtwoord en geen betaalgegevens.
 - De Supabase-bibliotheek staat vast in de repository (`js/vendor/supabase-2.120.0.js`), dus er wordt geen code van een andere site geladen.
