@@ -238,6 +238,28 @@ export function groentenVan(r) {
 export const MAX_VOORSTELLEN = 5;
 // Niets voorstellen wat in de afgelopen twee weken gegeten (of gepland) is.
 export const NIET_HERHALEN_DAGEN = 14;
+// Hoeveel punten een recept onder het beste mag zitten om nog mee te loten (zie maakVoorstel).
+export const VOORSTEL_MARGE = 25;
+
+// Punten voor een voetbalavond: snel (vinkje of max. 30 min) +20, langer dan 45 min −20.
+// Zonder bekende bereidingstijd telt een recept als neutraal (0), niet als langzaam.
+export function voetbalPunten(r) {
+  if (isSnel(r)) return 20;
+  const t = r.bereidingstijd_max || r.bereidingstijd_min;
+  return t && t > 45 ? -20 : 0;
+}
+
+// Kiest uit [{ r, score }] willekeurig, gewogen naar score, tussen de recepten die hoogstens
+// VOORSTEL_MARGE onder de beste zitten.
+export function kiesGewogen(kandidaten, kans = Math.random) {
+  if (!kandidaten.length) return null;
+  const beste = Math.max(...kandidaten.map(k => k.score));
+  const vloer = beste - VOORSTEL_MARGE;
+  const pool = kandidaten.filter(k => k.score >= vloer).map(k => ({ ...k, gewicht: k.score - vloer + 5 }));
+  let x = kans() * pool.reduce((s, k) => s + k.gewicht, 0);
+  for (const k of pool) if ((x -= k.gewicht) < 0) return k.r;
+  return pool[pool.length - 1].r;
+}
 
 // Recepten die in de NIET_HERHALEN_DAGEN dagen voor de week gegeten of gepland zijn.
 export function recentGegeten(data, startKey) {
@@ -263,6 +285,8 @@ export function voorstellenOver(dag) { return Math.max(0, MAX_VOORSTELLEN - (dag
 // - elke groente hoogstens één keer per week (behalve GROENTE_UITZONDERINGEN);
 // - weekmix (1 vis, 3 vlees, 3 vega), liefst iets wat lang niet gegeten is, aanbiedingen en
 //   seizoensgroente, snel bij voetbal, een ster van de kok als een kind kookt, hoogstens één nieuw recept per week.
+// Sinds v0.8 wint niet altijd de hoogste score: de app loot tussen alle recepten die hoogstens
+// VOORSTEL_MARGE punten onder de beste zitten (hoe hoger de score, hoe groter de kans). Zo komt er meer variatie.
 // Geeft { gevuld, op } terug: op = datums waarvoor de voorstellen op zijn.
 export function maakVoorstel(data, startKey, alleenDatum = null) {
   const w = week(data, startKey);
@@ -285,10 +309,11 @@ export function maakVoorstel(data, startKey, alleenDatum = null) {
   let gevuld = 0;
   const op = [];
   for (const [datum, dag] of Object.entries(w.dagen)) {
-    if (alleenDatum ? datum !== alleenDatum : dag.recept) continue;
+    // Een dag met vrije tekst (bijv. 'afhalen') telt als gevuld; alleen bij een voorstel voor die ene dag gaat de tekst weg.
+    if (alleenDatum ? datum !== alleenDatum : dag.recept || dag.vrijeTekst) continue;
     const getoond = (dag.voorgesteld ||= []);
     if (getoond.length >= MAX_VOORSTELLEN) { op.push(datum); continue; }
-    let beste = null, besteScore = -Infinity;
+    const kandidaten = [];
     for (const r of data.recepten) {
       if (!isHoofdgerecht(r) || gebruikt.has(r.id) || recent.has(r.id) || getoond.includes(r.id)) continue;
       if (groentenVan(r).some(g => weekGroenten.has(g))) continue;
@@ -303,16 +328,16 @@ export function maakVoorstel(data, startKey, alleenDatum = null) {
       if (nieuw) score -= 20; // liever bekende recepten; een nieuw recept alleen als het goed past
       score += 25 * bevatAanbieding(r, woorden);
       score += 10 * bevatAanbieding(r, groente);
-      if (dag.voetbal) score += isSnel(r) ? 30 : -20;
+      if (dag.voetbal) score += voetbalPunten(r);
       if (isKind(data, dag.kok)) score += waardering(data, r.id, dag.kok).kan ? 40 : kinderenKunnen(data, r) ? 15 : -10;
       score += 5 * wieLekker(data, r.id).length;
       if (r.status !== 'alleen_naam') score += 5;
-      score += Math.random() * 15;
-      if (score > besteScore) { besteScore = score; beste = r; }
+      kandidaten.push({ r, score });
     }
+    const beste = kiesGewogen(kandidaten);
     if (beste) {
       if (dag.recept) gebruikt.delete(dag.recept);
-      dag.recept = beste.id; gebruikt.add(beste.id); getoond.push(beste.id); gevuld++;
+      dag.recept = beste.id; dag.vrijeTekst = ''; gebruikt.add(beste.id); getoond.push(beste.id); gevuld++;
       groentenVan(beste).forEach(g => weekGroenten.add(g));
       const s = soort(beste, over);
       if (s in over) over[s]--;
@@ -435,7 +460,12 @@ export function boodschappen(data, startKey) {
 // een gewone nieuwe chat in Claude Desktop is genoeg, er is geen apart project nodig.
 // Regels zonder productnummer gaan apart, met de verpakking erbij, zodat Claude alleen die hoeft te zoeken.
 // Vaste merkkeuzes van het gezin; gelden bij het zoeken naar producten zonder productnummer.
-export const MERKREGELS = ['Vis in blik: altijd John West, op zonnebloemolie als die variant er is.'];
+export const MERKREGELS = [
+  'Vis in blik: altijd John West, op zonnebloemolie als die variant er is.',
+  // Biologisch (Bas, 9-12-2026). Vis valt onder vlees (aanname, nagevraagd bij Bas).
+  'Biologisch: kies de biologische variant (AH Biologisch of ander bio) als die er is, behalve bij groente, fruit, vlees en vis.',
+  'Uitzonderingen die wel biologisch moeten: tomaten, komkommer, varkensvlees en gehakt.',
+];
 export const AH_OPDRACHT = 'Zet dit in mijn AH-winkelmandje (ah_update_cart_item). Niet afrekenen, niets anders wijzigen. Regel = productnummer aantal naam. Onder Zoeken: kies het best passende product. ' + MERKREGELS.join(' ') + ' Meld kort wat niet lukte.';
 export function ahTekst(lijst, label) {
   const verp = r => r.ah.verpakking ? `${r.koopEenheid} ${getal(r.ah.verpakking)} ${r.eenheid || ''}`.trim() : r.koopEenheid;

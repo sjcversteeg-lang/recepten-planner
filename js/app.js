@@ -102,11 +102,11 @@ function schermWeek() {
     kaart = `
       <section class="kaart">
         <div class="regel1"><span class="dag">Vandaag · ${L.DAGNAMEN[L.weekdag(new Date())]}</span>${vd.voetbal ? `<span class="label oranje">Voetbal${vd.voetbalTekst ? ' ' + esc(vd.voetbalTekst) : ''}</span>` : ''}</div>
-        <h2>${r ? esc(r.naam) : 'Nog niets gepland'}</h2>
+        <h2>${r ? esc(r.naam) : vd.vrijeTekst ? esc(vd.vrijeTekst) : 'Nog niets gepland'}</h2>
         ${start ? `<p class="begintijd"><span>Begin met koken om</span><strong>${start}</strong></p>` : ''}
         <p class="sub">${sub}</p>
         ${r ? `<a class="knop zwart breed" href="#/recept/${esc(r.id)}">Bekijk recept</a>`
-            : `<button class="knop zwart breed" data-dag="${vandaag}">Kies een recept</button>`}
+            : `<button class="knop zwart breed" data-dag="${vandaag}">${vd.vrijeTekst ? 'Wijzigen' : 'Kies een recept'}</button>`}
       </section>`;
   }
   const rijen = Object.entries(w.dagen).map(([datum, dag]) => {
@@ -121,12 +121,12 @@ function schermWeek() {
     const code = L.DAGCODES[L.weekdag(L.vanKey(datum))];
     return `<li><button class="rij" data-dag="${datum}">
       <span class="dagcode ${datum === vandaag ? 'vandaag' : ''}">${code}</span>
-      <span class="hoofd"><span class="naam ${r ? '' : 'leeg'}">${r ? esc(r.naam) : 'Kies een recept'}</span></span>
+      <span class="hoofd"><span class="naam ${r ? '' : dag.vrijeTekst ? 'vrij' : 'leeg'}">${r ? esc(r.naam) : dag.vrijeTekst ? esc(dag.vrijeTekst) : 'Kies een recept'}</span></span>
       <span class="rechts">${labels}<span>${esc(dag.kok || '')}</span></span>
     </button></li>`;
   }).join('');
   const aanb = D().instellingen.aanbiedingen.trim();
-  const leeg = Object.values(w.dagen).filter(d => !d.recept).length;
+  const leeg = Object.values(w.dagen).filter(d => !d.recept && !d.vrijeTekst).length;
   const mix = L.weekMixTelling(D(), ma);
   const doel = D().instellingen.weekMix || {};
   return {
@@ -178,10 +178,11 @@ function dagSheet(ma, datum) {
     <h2>${titel}</h2>
     <div class="chips" id="koks">${koks.map(k => `<button class="chip ${dag.kok === k ? 'aan' : ''}" data-kok="${esc(k)}">${esc(k)}</button>`).join('')}</div>
     <label class="vink"><input type="checkbox" id="voetbal" ${dag.voetbal ? 'checked' : ''}> Voetbal: vroeg en snel eten</label>
-    <input class="zoek" id="zoek" placeholder="Zoek een recept" autocomplete="off">
+    ${dag.vrijeTekst ? `<p class="notitie">Vrije tekst: <strong>${esc(dag.vrijeTekst)}</strong></p>` : ''}
+    <input class="zoek" id="zoek" placeholder="Zoek een recept of typ een tekst (bijv. afhalen)" autocomplete="off">
     <div class="keuzes" id="keuzes"></div>
     <div class="knoprij">
-      ${dag.recept ? '<button class="knop smal" id="leeg">Leegmaken</button>' : ''}
+      ${dag.recept || dag.vrijeTekst ? '<button class="knop smal" id="leeg">Leegmaken</button>' : ''}
       ${L.voorstellenOver(dag) ? `<button class="knop" id="ander">${ICON.ster} ${dag.recept ? 'Ander voorstel' : 'Voorstel'} (nog ${L.voorstellenOver(dag)})</button>` : ''}
       ${dag.recept ? `<a class="knop" href="#/recept/${esc(dag.recept)}?datum=${datum}" id="bekijk">Bekijk recept</a>` : ''}
       <button class="knop zwart" id="klaar">Klaar</button>
@@ -199,9 +200,11 @@ function dagSheet(ma, datum) {
           ${r.id === dag.recept ? ICON.vink : ''}
         </button></li>`).join('')}</ul>
         ${q && !lijst.length ? `<p class="hint">"${esc(s.querySelector('#zoek').value.trim())}" staat er niet bij.</p>` : ''}
+        ${q ? `<button class="knop breed" id="alsTekst">"${esc(s.querySelector('#zoek').value.trim())}" als vrije tekst (geen recept)</button>` : ''}
         ${q ? `<a class="knop breed" id="voegToe" href="#/recept-nieuw?naam=${encodeURIComponent(s.querySelector('#zoek').value.trim())}&datum=${datum}">${ICON.plus} Nieuw recept toevoegen</a>` : ''}`;
       on('#voegToe', 'click', () => document.querySelector('.sheet-achter')?.remove(), s);
-      on('[data-recept]', 'click', (e, el) => { dag.recept = el.dataset.recept; opslaan(); sluit(); }, s);
+      on('[data-recept]', 'click', (e, el) => { dag.recept = el.dataset.recept; dag.vrijeTekst = ''; opslaan(); sluit(); }, s);
+      on('#alsTekst', 'click', () => { dag.vrijeTekst = s.querySelector('#zoek').value.trim(); dag.recept = null; opslaan(); sluit(); }, s);
     };
     toon();
     s.querySelector('#zoek').addEventListener('input', toon);
@@ -210,7 +213,7 @@ function dagSheet(ma, datum) {
       s.querySelectorAll('[data-kok]').forEach(c => c.classList.toggle('aan', c === el));
     }, s);
     on('#voetbal', 'change', (e, el) => { dag.voetbal = el.checked; opslaan(); }, s);
-    on('#leeg', 'click', () => { dag.recept = null; opslaan(); sluit(); }, s);
+    on('#leeg', 'click', () => { dag.recept = null; dag.vrijeTekst = ''; opslaan(); sluit(); }, s);
     on('#ander', 'click', () => {
       const { gevuld } = L.maakVoorstel(D(), ma, datum); opslaan(); sluit();
       toast(gevuld ? (L.voorstellenOver(dag) ? `Nieuw voorstel. Nog ${L.voorstellenOver(dag)} over.` : `Dit was het laatste voorstel. Bevalt het niet? Zoek zelf een recept.`)
@@ -474,12 +477,12 @@ function planSheet(id) {
     return `<p class="sectie">${weekTitel(m)}</p><ul class="lijst">${Object.entries(w.dagen).map(([datum, dag]) => {
       const r = dag.recept && L.recept(D(), dag.recept);
       return `<li><button class="rij" data-plan="${m}|${datum}"><span class="dagcode">${L.DAGCODES[L.weekdag(L.vanKey(datum))]}</span>
-        <span class="hoofd"><span class="naam ${r ? '' : 'leeg'}">${r ? esc(r.naam) : 'leeg'}</span></span><span class="rechts">${esc(dag.kok || '')}</span></button></li>`;
+        <span class="hoofd"><span class="naam ${r ? '' : dag.vrijeTekst ? 'vrij' : 'leeg'}">${r ? esc(r.naam) : dag.vrijeTekst ? esc(dag.vrijeTekst) : 'leeg'}</span></span><span class="rechts">${esc(dag.kok || '')}</span></button></li>`;
     }).join('')}</ul>`;
   }).join('')}`, (s, sluit) => {
     on('[data-plan]', 'click', (e, el) => {
       const [m, datum] = el.dataset.plan.split('|');
-      L.week(D(), m).dagen[datum].recept = id; opslaan(); sluit(); toast('Ingepland.');
+      Object.assign(L.week(D(), m).dagen[datum], { recept: id, vrijeTekst: '' }); opslaan(); sluit(); toast('Ingepland.');
     }, s);
   });
 }

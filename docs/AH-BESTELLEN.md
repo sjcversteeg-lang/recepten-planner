@@ -24,6 +24,9 @@ Zoeken:
 ## Merkregels
 Vaste merkkeuzes van het gezin staan in `MERKREGELS` in `js/logic.js` en gaan mee in de opdracht bovenaan de lijst.
 - Vis in blik: altijd John West, op zonnebloemolie als die variant er is (Bas, 10-11-2026).
+- Biologisch (Bas, 9-12-2026): alle producten biologisch als er een bio-variant is (zuivel, kast, brood, eieren …),
+  behalve groente, fruit, vlees en vis. Wel biologisch: tomaten, komkommer, varkensvlees en gehakt.
+  Vis in blik blijft John West (merkregel gaat voor).
 
 Krijgt een ingrediënt later een vast AH-productnummer, kies dan meteen het product dat aan deze regels voldoet.
 
