@@ -9,6 +9,8 @@ Meer variatie in het weekvoorstel, op verzoek van Bas ("we krijgen vaak dezelfde
 ### Toegevoegd
 - Vrije tekst op een dag in plaats van een recept, bijvoorbeeld *afhalen* (wens Bas). Tik op de dag, typ de tekst in het zoekveld en kies *"…" als vrije tekst*. Zo'n dag heeft geen ingrediënten, komt niet op de boodschappenlijst en wordt door *Voorstel* overgeslagen. *Leegmaken* haalt de tekst weg.
 
+- Regel voor biologisch in de opdracht van *Kopieer weeklijst* (wens Bas): alles biologisch, behalve groente, fruit, vlees en vis; tomaten, komkommer, varkensvlees en gehakt wel biologisch. Zie docs/AH-BESTELLEN.md.
+
 ### Gewijzigd
 - Het voorstel kiest niet meer steeds het recept met de hoogste score. De app loot tussen alle recepten die goed genoeg scoren (hoogstens 25 punten onder de beste); een hogere score geeft een grotere kans. Alle regels (weekmix, niet herhalen binnen 2 weken, groente 1x per week, max. 1 nieuw recept) blijven gelden.
 - Voetbal weegt minder zwaar: snel recept + 20 (was + 30). Een recept zonder bekende bereidingstijd telt niet meer als langzaam; alleen recepten van meer dan 45 minuten krijgen − 20.

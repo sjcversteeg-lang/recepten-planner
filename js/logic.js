@@ -460,7 +460,12 @@ export function boodschappen(data, startKey) {
 // een gewone nieuwe chat in Claude Desktop is genoeg, er is geen apart project nodig.
 // Regels zonder productnummer gaan apart, met de verpakking erbij, zodat Claude alleen die hoeft te zoeken.
 // Vaste merkkeuzes van het gezin; gelden bij het zoeken naar producten zonder productnummer.
-export const MERKREGELS = ['Vis in blik: altijd John West, op zonnebloemolie als die variant er is.'];
+export const MERKREGELS = [
+  'Vis in blik: altijd John West, op zonnebloemolie als die variant er is.',
+  // Biologisch (Bas, 9-12-2026). Vis valt onder vlees (aanname, nagevraagd bij Bas).
+  'Biologisch: kies de biologische variant (AH Biologisch of ander bio) als die er is, behalve bij groente, fruit, vlees en vis.',
+  'Uitzonderingen die wel biologisch moeten: tomaten, komkommer, varkensvlees en gehakt.',
+];
 export const AH_OPDRACHT = 'Zet dit in mijn AH-winkelmandje (ah_update_cart_item). Niet afrekenen, niets anders wijzigen. Regel = productnummer aantal naam. Onder Zoeken: kies het best passende product. ' + MERKREGELS.join(' ') + ' Meld kort wat niet lukte.';
 export function ahTekst(lijst, label) {
   const verp = r => r.ah.verpakking ? `${r.koopEenheid} ${getal(r.ah.verpakking)} ${r.eenheid || ''}`.trim() : r.koopEenheid;
