@@ -80,6 +80,7 @@ main {
 .rij .hoofd { flex: 1; min-width: 0; }
 .rij .naam { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .rij .naam.leeg { color: var(--zacht); font-style: italic; }
+.rij .naam.vrij { font-style: italic; }
 .rij .klein { color: var(--zacht); font-size: 14px; display: block; overflow: hidden; text-overflow: ellipsis; }
 .rij .rechts { color: var(--zacht); flex: none; display: flex; gap: 6px; align-items: center; }
 

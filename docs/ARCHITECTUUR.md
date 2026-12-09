@@ -58,6 +58,7 @@ Elk scherm is een functie `schermX()` die `{ html, koppel }` teruggeeft: eerst w
   weken: {
     "2026-10-28": {                     // eerste dag van de week (weekStart)
       dagen: { "2026-10-26": { recept: "id", kok: "Inge", voetbal: false, notitie: "",
+                               vrijeTekst: "",          // bijv. "afhalen": geen recept, telt als gevuld (v0.8)
                                voorgesteld: ["id", …] }, … },   // voorgesteld: wat het voorstel voor deze dag al liet zien
       extra: [{ id, naam, aantal, eenheid, prijs }],           // extra boodschappen
       aanpassingen: { "<naam>|<eenheid>": { delta, weg, opVoorraad } }  // handmatig op de lijst

@@ -309,7 +309,8 @@ export function maakVoorstel(data, startKey, alleenDatum = null) {
   let gevuld = 0;
   const op = [];
   for (const [datum, dag] of Object.entries(w.dagen)) {
-    if (alleenDatum ? datum !== alleenDatum : dag.recept) continue;
+    // Een dag met vrije tekst (bijv. 'afhalen') telt als gevuld; alleen bij een voorstel voor die ene dag gaat de tekst weg.
+    if (alleenDatum ? datum !== alleenDatum : dag.recept || dag.vrijeTekst) continue;
     const getoond = (dag.voorgesteld ||= []);
     if (getoond.length >= MAX_VOORSTELLEN) { op.push(datum); continue; }
     const kandidaten = [];
@@ -336,7 +337,7 @@ export function maakVoorstel(data, startKey, alleenDatum = null) {
     const beste = kiesGewogen(kandidaten);
     if (beste) {
       if (dag.recept) gebruikt.delete(dag.recept);
-      dag.recept = beste.id; gebruikt.add(beste.id); getoond.push(beste.id); gevuld++;
+      dag.recept = beste.id; dag.vrijeTekst = ''; gebruikt.add(beste.id); getoond.push(beste.id); gevuld++;
       groentenVan(beste).forEach(g => weekGroenten.add(g));
       const s = soort(beste, over);
       if (s in over) over[s]--;
