@@ -224,7 +224,7 @@
         },
         {
           "naam": "grote aubergines",
-          "hoeveelheid": 2,
+          "hoeveelheid": 4,
           "hoeveelheid_max": null,
           "eenheid": "stuk",
           "toelichting": null,
@@ -269,10 +269,10 @@
         },
         {
           "naam": "tomatenpuree",
-          "hoeveelheid": 2,
+          "hoeveelheid": 1,
           "hoeveelheid_max": null,
-          "eenheid": "el",
-          "toelichting": null,
+          "eenheid": "blik",
+          "toelichting": "groot blikje (140 g)",
           "groep": "hoofd",
           "voorraadkast": false
         },
@@ -383,6 +383,51 @@
           "toelichting": "voor garnering",
           "groep": "hoofd",
           "voorraadkast": false
+        },
+        {
+          "naam": "ijsbergsla",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de salade",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "paprika",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de salade",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "olijven",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pot",
+          "toelichting": "voor de salade",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "feta",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de salade",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "olie",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "voor de salade",
+          "groep": "kruiden",
+          "voorraadkast": true
         }
       ],
       "stappen": [
@@ -393,7 +438,8 @@
         "Bak boter en bloem 5 minuten tot roux en roer de melk er beetje bij beetje door. Voeg het laurierblad toe, laat de helft van de kaas erin smelten en kruid met peper, zout en nootmuskaat.",
         "Laat de saus iets afkoelen, haal het laurierblad eruit en klop het ei erdoor.",
         "Leg in een ingevette ovenschaal de helft van de aubergine, dan de aardappel, het gehaktmengsel, de rest van de aubergine, de bechamel en de rest van de kaas.",
-        "Bak ongeveer 45 minuten, laat even rusten, garneer met peterselie en snijd in stukken."
+        "Bak ongeveer 45 minuten, laat even rusten, garneer met peterselie en snijd in stukken.",
+        "Maak een salade van ijsbergsla, paprika, olijven en feta met wat olie en serveer bij de moussaka."
       ],
       "varianten": [
         {
@@ -405,7 +451,10 @@
         }
       ],
       "status": "concept",
-      "afgeleid": [],
+      "afgeleid": [
+        "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: 4 aubergines (was 2), groot blikje tomatenpuree (was 2 el), salade erbij",
+        "hoeveelheden salade (1 krop, 1 pot olijven, 1 blok feta) en saladestap door Claude"
+      ],
       "open_vragen": [
         "Voor hoeveel personen is dit recept op de website bedoeld? (staat er niet bij)"
       ],
@@ -510,20 +559,346 @@
         "vlees"
       ],
       "basis": "pasta",
-      "bron": "handgeschreven lijst 1",
-      "porties": null,
-      "bereidingstijd_min": 40,
-      "bereidingstijd_max": 40,
-      "ingredienten": [],
-      "stappen": [],
+      "bron": "handgeschreven lijst 1; ingrediënten van het gezin (17-11-2026), bereiding zelf opgesteld",
+      "porties": 5,
+      "bereidingstijd_min": 30,
+      "bereidingstijd_max": 60,
+      "ingredienten": [
+        {
+          "naam": "bami nestjes",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "biologisch, AH",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "hamlappen",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "biologisch",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "bamigroente",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "1 zak",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "ui",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "knoflook",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "teen",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "satésaus",
+          "hoeveelheid": 300,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "1 pot",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "kroepoek",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "zak",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "komkommer",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de zure komkommer",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "witte azijn",
+          "hoeveelheid": 100,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "voor de zure komkommer",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "water",
+          "hoeveelheid": 100,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "suiker",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "zout",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "tl",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "ketjap manis",
+          "hoeveelheid": 3,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "sambal oelek",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "tl",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "zonnebloemolie",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Maak eerst de zure komkommer. Snijd of schaaf de komkommer in dunne plakjes. Los de suiker en het zout op in de azijn met het water, giet dit over de komkommer en laat minstens 30 minuten in de koelkast trekken.",
+        "Snijd de hamlappen in dunne reepjes en bestrooi met peper en zout. Snipper de ui en snijd de knoflook fijn.",
+        "Kook de bami nestjes volgens de verpakking, giet af en spoel kort met koud water.",
+        "Verhit de olie in een wok en bak het vlees in ca. 5 minuten bruin en gaar. Bak de ui en knoflook 2 minuten mee.",
+        "Roerbak de bamigroente 3 minuten mee. Schep de bami erdoor en breng op smaak met ketjap manis en sambal.",
+        "Verwarm de satésaus. Serveer de bami met satésaus, kroepoek en de zure komkommer."
+      ],
       "varianten": [],
-      "status": "alleen_naam",
+      "status": "compleet",
       "afgeleid": [
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
+        "overgenomen uit Google Drive-doc (17-11-2026) op 2026-12-09; stond nog niet in de app",
+        "bereidingstijd 30 min plus 30 min trektijd zure komkommer → max 60"
       ],
-      "open_vragen": [
-        "Bami staat als pasta (P). Wil je noedels onder pasta laten vallen of een aparte basis 'noedels'?"
+      "open_vragen": [],
+      "te_controleren": true
+    },
+    {
+      "id": "bami-met-vega-kipstukjes",
+      "naam": "Bami met vega kipstukjes",
+      "soort": "hoofdgerecht",
+      "dieet": [
+        "vegetarisch"
       ],
+      "basis": "pasta",
+      "bron": "vegetarische variant van Bami; ingrediënten van het gezin (1-11-2026 en 17-11-2026), bereiding zelf opgesteld",
+      "porties": 5,
+      "bereidingstijd_min": 30,
+      "bereidingstijd_max": 60,
+      "ingredienten": [
+        {
+          "naam": "bami nestjes",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "biologisch, AH",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "vegetarische kipstukjes",
+          "hoeveelheid": 460,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "AH, bakje van 300 g en bakje van 160 g",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "bamigroente",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "1 zak",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "ui",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "knoflook",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "teen",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "satésaus",
+          "hoeveelheid": 300,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "1 pot",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "kroepoek",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "zak",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "komkommer",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de zure komkommer",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "witte azijn",
+          "hoeveelheid": 100,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "voor de zure komkommer",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "water",
+          "hoeveelheid": 100,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "suiker",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "zout",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "tl",
+          "toelichting": "voor de zure komkommer",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "ketjap manis",
+          "hoeveelheid": 3,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "sambal oelek",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "tl",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "zonnebloemolie",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Maak eerst de zure komkommer. Snijd of schaaf de komkommer in dunne plakjes. Los de suiker en het zout op in de azijn met het water, giet dit over de komkommer en laat minstens 30 minuten in de koelkast trekken.",
+        "Snipper de ui en snijd de knoflook fijn.",
+        "Kook de bami nestjes volgens de verpakking, giet af en spoel kort met koud water.",
+        "Verhit de olie in een wok en bak de vegetarische kipstukjes in ca. 5 minuten goudbruin. Bak de ui en knoflook 2 minuten mee.",
+        "Roerbak de bamigroente 3 minuten mee. Schep de bami erdoor en breng op smaak met ketjap manis en sambal.",
+        "Verwarm de satésaus. Serveer de bami met satésaus, kroepoek en de zure komkommer."
+      ],
+      "varianten": [],
+      "status": "compleet",
+      "afgeleid": [
+        "overgenomen uit Google Drive-doc (aangemaakt 17-11-2026) op 2026-12-09; stond nog niet in de app",
+        "bereidingstijd 30 min plus 30 min trektijd zure komkommer → max 60"
+      ],
+      "open_vragen": [],
       "te_controleren": true
     },
     {
@@ -931,16 +1306,95 @@
         "vegetarisch"
       ],
       "basis": "pasta",
-      "bron": "handgeschreven lijst 1",
-      "porties": null,
-      "bereidingstijd_min": 20,
-      "bereidingstijd_max": 20,
-      "ingredienten": [],
-      "stappen": [],
+      "bron": "handgeschreven lijst 1; ingrediënten van het gezin, bereiding zelf opgesteld",
+      "porties": 5,
+      "bereidingstijd_min": 25,
+      "bereidingstijd_max": 25,
+      "ingredienten": [
+        {
+          "naam": "penne",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "broccoli",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "pesto",
+          "hoeveelheid": 190,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "1 potje",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "geraspte kaas",
+          "hoeveelheid": 150,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "pittig belegen",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "ui",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "knoflook",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "teen",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "olijfolie",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Zet een grote pan water met zout op voor de pasta. Snipper de ui en snijd de knoflook fijn. Snijd de broccoli in kleine roosjes; schil de steel en snijd die in blokjes.",
+        "Kook de penne volgens de verpakking. Doe de broccoli de laatste 4 minuten bij de pasta.",
+        "Verhit intussen de olijfolie in een hapjespan en fruit de ui 3 minuten. Bak de knoflook 1 minuut mee.",
+        "Bewaar een kopje kookwater en giet de pasta met broccoli af. Schep pasta en broccoli met de pesto door de ui. Maak het geheel wat losser met een scheutje kookwater en breng op smaak met peper en zout.",
+        "Bestrooi met de geraspte kaas en serveer direct."
+      ],
       "varianten": [],
-      "status": "alleen_naam",
+      "status": "compleet",
       "afgeleid": [
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
+        "overgenomen uit Google Drive-doc (17-11-2026) op 2026-12-09; stond nog niet in de app"
       ],
       "open_vragen": [],
       "te_controleren": false
@@ -1251,24 +1705,24 @@
       "dieet": [
         "vegetarisch"
       ],
-      "basis": "rijst",
+      "basis": "pasta",
       "bron": "handgeschreven lijst 1; recept uit Notion: ekoplaza.nl (Gebakken Oosterse witlof, uit Lekker Weten Herfst)",
-      "porties": null,
-      "bereidingstijd_min": 10,
-      "bereidingstijd_max": 10,
+      "porties": 5,
+      "bereidingstijd_min": 15,
+      "bereidingstijd_max": 15,
       "ingredienten": [
         {
           "naam": "witlof",
-          "hoeveelheid": 4,
+          "hoeveelheid": 8,
           "hoeveelheid_max": null,
           "eenheid": "stuk",
-          "toelichting": "stronkjes",
+          "toelichting": "stronkjes, 2 pakjes",
           "groep": "hoofd",
           "voorraadkast": false
         },
         {
           "naam": "knoflook",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "teen",
           "toelichting": null,
@@ -1277,7 +1731,7 @@
         },
         {
           "naam": "rode peper",
-          "hoeveelheid": 1,
+          "hoeveelheid": 2,
           "hoeveelheid_max": null,
           "eenheid": "stuk",
           "toelichting": null,
@@ -1286,7 +1740,7 @@
         },
         {
           "naam": "limoensap",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": null,
@@ -1294,8 +1748,26 @@
           "voorraadkast": false
         },
         {
+          "naam": "udon noodles",
+          "hoeveelheid": 350,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "vegetarische kipstukjes",
+          "hoeveelheid": 350,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
           "naam": "sojasaus",
-          "hoeveelheid": 2,
+          "hoeveelheid": 5,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": null,
@@ -1304,7 +1776,7 @@
         },
         {
           "naam": "sesamolie",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": null,
@@ -1313,7 +1785,7 @@
         },
         {
           "naam": "zonnebloemolie",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": null,
@@ -1322,7 +1794,7 @@
         },
         {
           "naam": "honing",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": null,
@@ -1331,7 +1803,7 @@
         },
         {
           "naam": "sesamzaad",
-          "hoeveelheid": 1,
+          "hoeveelheid": 3,
           "hoeveelheid_max": null,
           "eenheid": "el",
           "toelichting": "geroosterd",
@@ -1349,20 +1821,19 @@
         }
       ],
       "stappen": [
-        "Snijd elk witlofstronkje in 6 parten. Haal de zaadjes uit de rode peper en snipper hem.",
-        "Verhit de zonnebloemolie, pers de knoflook erboven uit en roerbak peper en witlof 1 minuut op hoog vuur.",
-        "Voeg sesamolie, honing, sojasaus en limoensap toe en roerbak nog 2 à 3 minuten. Breng op smaak met zout en peper.",
-        "Bestrooi met sesamzaad. Serveer met rijst."
+        "Snijd elk witlofstronkje in 6 parten. Haal de zaadjes uit de rode peper en snipper hem. Bak de vegetarische kipstukjes in een scheutje zonnebloemolie goudbruin en houd ze apart. Bereid de udon volgens de verpakking.",
+        "Verhit de rest van de zonnebloemolie, pers de knoflook erboven uit en roerbak peper en witlof 1 minuut op hoog vuur.",
+        "Voeg sesamolie, honing, sojasaus en limoensap toe en roerbak nog 2 à 3 minuten. Schep de kipstukjes en de udon erdoor en warm alles 1 à 2 minuten mee. Breng op smaak met zout en peper.",
+        "Bestrooi met sesamzaad. Serveer direct."
       ],
       "varianten": [],
-      "status": "concept",
+      "status": "compleet",
       "afgeleid": [
-        "tijd ±10 min geschat uit de stappen"
+        "tijd ±10 min geschat uit de stappen",
+        "overgenomen uit Google Drive-doc (17-11-2026) op 2026-12-09: 5 personen, udon en vega kipstukjes in plaats van rijst",
+        "basis 'pasta' (noedels vallen onder pasta, eigen codering)"
       ],
-      "open_vragen": [
-        "Voor hoeveel personen is dit? Het recept noemt geen aantal; 4 stronkjes lijkt een bijgerecht voor 2.",
-        "Hoeveel rijst eet je erbij, en gaat er nog iets bij (tofu, ei, kip)?"
-      ],
+      "open_vragen": [],
       "te_controleren": true
     },
     {
@@ -2004,7 +2475,7 @@
       "dieet": [
         "vegetarisch"
       ],
-      "basis": null,
+      "basis": "rijst",
       "bron": "handgeschreven lijst 2; recept uit Notion: dehippevegetarier.nl (vegan Indiase korma met snijbonen)",
       "porties": 4,
       "bereidingstijd_min": 30,
@@ -2047,13 +2518,13 @@
           "voorraadkast": false
         },
         {
-          "naam": "vegetarische kipstukjes",
-          "hoeveelheid": 160,
+          "naam": "eieren",
+          "hoeveelheid": 5,
           "hoeveelheid_max": null,
-          "eenheid": "g",
+          "eenheid": "stuk",
           "toelichting": null,
-          "groep": "hoofd",
-          "voorraadkast": false
+          "groep": "kruiden",
+          "voorraadkast": true
         },
         {
           "naam": "sjalot",
@@ -2099,6 +2570,15 @@
           "toelichting": "kokosroom",
           "groep": "hoofd",
           "voorraadkast": false
+        },
+        {
+          "naam": "rijst",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
         },
         {
           "naam": "kurkuma",
@@ -2156,22 +2636,22 @@
         }
       ],
       "stappen": [
+        "Kook de rijst volgens de verpakking. Kook de eieren in 8 minuten hard, laat schrikken, pel en halveer ze.",
         "Maak de kormapasta: maal tomatenpuree, sjalot, santen, knoflook, gember, specerijen en 1 tl water fijn tot een pasta (of gebruik 2 el kant-en-klare kormapasta).",
         "Verhit 2 el olie in een wok en bak 2 el van de kormapasta kort aan (niet laten aanbakken).",
         "Voeg na 3 minuten de tomaat toe, na nog 2 minuten de kokosmelk. Laat 5 minuten koken.",
-        "Bak ondertussen de vegetarische kipstukjes kort in 2 el olie op hoog vuur.",
-        "Voeg snijbonen, kipstukjes en doperwten toe aan de saus en laat 10 minuten sudderen."
+        "Voeg snijbonen en doperwten toe aan de saus en laat 10 minuten sudderen.",
+        "Serveer de korma met de rijst en de gehalveerde eieren erop."
       ],
       "varianten": [],
       "status": "concept",
       "afgeleid": [
         "recept 'Vegan Indiase korma met snijbonen' uit Notion gekoppeld aan dit gerecht",
-        "tijd ±30 min geschat"
+        "tijd ±30 min geschat",
+        "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: vegetarische kipstukjes vervangen door 5 eieren, rijst erbij",
+        "stappen eieren koken/rijst/serveren toegevoegd door Claude; de Drive-doc noemde nog kipstukjes in de bereiding"
       ],
-      "open_vragen": [
-        "Geen basis: met rijst?",
-        "Het Notion-recept gebruikt vegetarische kipstukjes in plaats van gekookt ei. Gebruik je ei, kipstukjes of allebei? Hoeveel eieren?"
-      ],
+      "open_vragen": [],
       "te_controleren": true
     },
     {
@@ -2527,30 +3007,12 @@
       ],
       "basis": "brood",
       "bron": "handgeschreven lijst 2; recept uit Notion: eigen notitie 'Hamburger'",
-      "porties": 4,
+      "porties": 5,
       "bereidingstijd_min": 25,
       "bereidingstijd_max": 25,
       "ingredienten": [
         {
-          "naam": "rundergehakt",
-          "hoeveelheid": 350,
-          "hoeveelheid_max": null,
-          "eenheid": "g",
-          "toelichting": null,
-          "groep": "hoofd",
-          "voorraadkast": false
-        },
-        {
-          "naam": "half-om-half gehakt",
-          "hoeveelheid": 150,
-          "hoeveelheid_max": null,
-          "eenheid": "g",
-          "toelichting": "gemengd gehakt",
-          "groep": "hoofd",
-          "voorraadkast": false
-        },
-        {
-          "naam": "ei",
+          "naam": "tomaten",
           "hoeveelheid": 2,
           "hoeveelheid_max": null,
           "eenheid": "stuk",
@@ -2559,31 +3021,135 @@
           "voorraadkast": false
         },
         {
+          "naam": "half-om-half gehakt",
+          "hoeveelheid": 625,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "gemengd gehakt",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
           "naam": "hamburgerbroodjes",
-          "hoeveelheid": 4,
+          "hoeveelheid": 5,
           "hoeveelheid_max": null,
           "eenheid": "stuk",
           "toelichting": null,
           "groep": "hoofd",
           "voorraadkast": false
+        },
+        {
+          "naam": "ijsbergsla",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "spek",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "cheddar",
+          "hoeveelheid": 5,
+          "hoeveelheid_max": null,
+          "eenheid": "plakje",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "ketchup",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "voor de saus",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "mayonaise",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "voor de saus",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "kleine augurkjes",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "voor de saus",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "ui",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de saus; ingelegd in azijn",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "azijn",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "voor de saus",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "knoflook",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "teen",
+          "toelichting": "geperst, in het gehakt",
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
         }
       ],
       "stappen": [
-        "Meng 350 g rundergehakt, 150 g gemengd gehakt en 2 eieren (samen ca. 600 g).",
-        "Vorm 2 burgers van 175 g en 2 van 125 g.",
-        "Bak de burgers en serveer op een broodje."
+        "Maak de uien in: snipper de uien en zet ze in azijn met een snufje zout.",
+        "Meng het gehakt met peper, zout en geperste knoflook.",
+        "Maak de saus (mayonaise, ketchup, fijngesneden augurkjes) en meng de gesnipperde ijsbergsla erdoor.",
+        "Vorm 5 burgers.",
+        "Bak ondertussen de broodjes en het spek.",
+        "Bak de burgers.",
+        "Serveer op een broodje met tomaat, cheddar, spek, saus en de ingelegde uien."
       ],
       "varianten": [],
       "status": "concept",
       "afgeleid": [
         "basis 'brood' uit de naam",
-        "4 broodjes afgeleid uit 4 burgers",
         "kruiden, toppings en baktijd staan niet in de notitie",
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
+        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren",
+        "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: rundergehakt en eieren eruit, 625 g half-om-half, 5 burgers, toppings erbij",
+        "porties 5 gezet: Drive-doc zegt '4 personen' maar noemt 5 burgers/broodjes en 625 g (= 500 g × 1,25)",
+        "hoeveelheden tomaten (2), ijsbergsla (1 krop) en cheddar (5 plakken) geschat door Claude; in de Drive-doc zonder hoeveelheid",
+        "knoflook, peper en zout uit de bereiding als voorraadkast toegevoegd; saus = mayo+ketchup+augurk aangenomen ('maak de saus')"
       ],
       "open_vragen": [
-        "Wat gaat er nog in het gehakt (zout, peper, ui, paneermeel)?",
-        "Welke toppings en sauzen eten jullie erbij, en wat als bijgerecht?",
         "Hoe lang bak je de burgers (pan of bbq)?"
       ],
       "te_controleren": true
@@ -3097,9 +3663,9 @@
       "dieet": [
         "vegetarisch"
       ],
-      "basis": null,
+      "basis": "brood",
       "bron": "handgeschreven lijst 2 (stond er twee keer op: \"Geroosterde bloemkool\" en \"Geroosterde bloemkool met linzendahl en ei\"); recept: miljuschka.nl/dahl-met-geroosterde-bloemkool",
-      "porties": null,
+      "porties": 5,
       "bereidingstijd_min": 30,
       "bereidingstijd_max": 30,
       "ingredienten": [
@@ -3140,6 +3706,15 @@
           "voorraadkast": false
         },
         {
+          "naam": "rode peper",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "voor de boemboe",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
           "naam": "gember",
           "hoeveelheid": 10,
           "hoeveelheid_max": null,
@@ -3172,6 +3747,15 @@
           "hoeveelheid_max": null,
           "eenheid": null,
           "toelichting": "takjes vers",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "naanbrood",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pak",
+          "toelichting": null,
           "groep": "hoofd",
           "voorraadkast": false
         },
@@ -3239,15 +3823,6 @@
           "voorraadkast": true
         },
         {
-          "naam": "zout",
-          "hoeveelheid": 1,
-          "hoeveelheid_max": null,
-          "eenheid": "tl",
-          "toelichting": null,
-          "groep": "kruiden",
-          "voorraadkast": true
-        },
-        {
           "naam": "sesamolie",
           "hoeveelheid": 1,
           "hoeveelheid_max": null,
@@ -3267,22 +3842,21 @@
         }
       ],
       "stappen": [
-        "Verwarm de oven voor op 200 °C. Snijd de bloemkool in roosjes, meng met wat olie en zout en rooster ca. 25 minuten tot ze zacht en bruin zijn.",
-        "Fruit de ui in olie in een pan met dikke bodem tot hij glazig is. Voeg knoflook en gember toe.",
+        "Verwarm de oven voor op 220 °C. Snijd de bloemkool in roosjes, meng met wat olie en zout en rooster ca. 25 minuten tot ze zacht en bruin zijn.",
+        "Maak met de ui, knoflook, peper en gember een boemboe met de staafmixer. Fruit deze aan in de pan en voeg de tomatenpuree toe, tot een dikke pasta is ontstaan.",
         "Voeg de specerijen toe en bak kort tot ze geuren (niet laten verbranden).",
-        "Voeg groentebouillon, linzen en tomatenpuree toe en laat ca. 15 minuten pruttelen tot de linzen uit elkaar vallen.",
-        "Serveer de dahl met de geroosterde bloemkool, verse koriander en een partje citroen."
+        "Voeg groentebouillon en linzen toe en laat ca. 15 minuten pruttelen tot de linzen uit elkaar vallen.",
+        "Serveer de dahl met de geroosterde bloemkool, verse koriander en een partje citroen. Verwarm het naanbrood kort in de oven en serveer het erbij."
       ],
       "varianten": [],
-      "status": "concept",
+      "status": "compleet",
       "afgeleid": [
         "dieet 'vegetarisch' (stond geen code bij)",
-        "31-10-2026 samengevoegd met 'geroosterde-bloemkool-met-linzendahl-en-ei'; zonder ei (Bas)"
+        "31-10-2026 samengevoegd met 'geroosterde-bloemkool-met-linzendahl-en-ei'; zonder ei (Bas)",
+        "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: 5 personen, naanbrood, boemboe met staafmixer, oven 220 °C, status compleet",
+        "'peper' in de boemboe gelezen als 1 rode peper (verse); tomatenpuree zit nu in stap 2, niet nogmaals in stap 4"
       ],
-      "open_vragen": [
-        "Voor hoeveel personen is dit recept?",
-        "Basis: met rijst of naan?"
-      ],
+      "open_vragen": [],
       "te_controleren": true
     },
     {
@@ -3563,9 +4137,9 @@
           "hoeveelheid": 1,
           "hoeveelheid_max": null,
           "eenheid": "g",
-          "toelichting": "of 1 zakje saffraanpoeder",
+          "toelichting": null,
           "groep": "kruiden",
-          "voorraadkast": true
+          "voorraadkast": false
         },
         {
           "naam": "gerookt paprikapoeder",
@@ -3617,7 +4191,8 @@
       "afgeleid": [
         "opzet door Claude op basis van Bas' beschrijving (zeevruchtenrisotto met saffraan, paprikapoeder, knoflook, paprika, wortel, ui)",
         "ovenmethode en verhouding rijst/bouillon van Herman den Blijkers risotto met venkel (250 g rijst : 450 ml), omgerekend naar 5 personen",
-        "hoeveelheden geschat"
+        "hoeveelheden geschat",
+        "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: saffraan niet meer uit voorraadkast (moet gekocht worden)"
       ],
       "open_vragen": [
         "Opzet: pas hoeveelheden, soort vis/zeevruchten en stappen aan als jullie hem de volgende keer maken."
