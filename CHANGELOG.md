@@ -2,6 +2,18 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.6.0] – 2026-12-09
+
+De week begint op vrijdag, op verzoek van Bas.
+
+### Gewijzigd
+- De week loopt nu van vrijdag tot en met donderdag (was woensdag tot en met dinsdag). Geldt voor het weekmenu, het voorstel, de boodschappenlijst en *Inplannen*.
+- Bestaande gegevens worden automatisch omgezet (gegevensversie 3): de eerste dag van de week wordt vrijdag.
+- Instelling heet nu *Eerste dag van de week* (was *De week begint op (bezorgdag)*). Je kunt er nog steeds elke dag kiezen.
+
+### Opgelost
+- Als de eerste dag van de week verandert, blijven al geplande dagen staan: ze verschijnen in de nieuwe week waar hun datum in valt.
+
 ## [Onuitgebracht] – 2026-11-23
 
 ### Toegevoegd

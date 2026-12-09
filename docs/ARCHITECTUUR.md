@@ -20,7 +20,7 @@ manifest.webmanifest  Zodat de app op het beginscherm van een telefoon kan
 
 | Adres | Scherm |
 |---|---|
-| `#/week?week=JJJJ-MM-DD` | Weekmenu (eerste dag van de week, standaard woensdag; zonder = deze week) |
+| `#/week?week=JJJJ-MM-DD` | Weekmenu (eerste dag van de week, standaard vrijdag; zonder = deze week) |
 | `#/recepten` | Receptenlijst en eetgeschiedenis |
 | `#/recept-nieuw?naam=…&datum=…` | Recept toevoegen (naam vooraf ingevuld vanuit zoeken; met `datum` meteen ingepland) |
 | `#/recept-aanpassen/<id>` | Eigen recept aanpassen (alleen recepten met `in_app_toegevoegd`) |
@@ -42,7 +42,7 @@ Elk scherm is een functie `schermX()` die `{ html, koppel }` teruggeeft: eerst w
     koks: [{ naam: "Bas", kind: false }, …],
     dagen: { 1: { kok: "Bas", vrij: null, voetbal: true, voetbalTekst: "Koob 18:30" }, …
              5: { …, vastRecept: "kippenbout-met-aardappelpartjes-en-sla" }, … 7: … },  // 1 = maandag
-    weekStart: 3,                        // week loopt van woensdag (bezorging) t/m dinsdag
+    weekStart: 5,                        // eerste dag van de week: vrijdag t/m donderdag (instelbaar)
     weekMix: { vis: 1, vlees: 3, vegetarisch: 3 },
     etenstijd: "18:00", etenstijdVoetbal: "17:30", eetDuur: 30,
     vasteBoodschappen: [{ id, naam, aantal, eenheid, elkeWeken, productnummer, prijs, laatst }],
@@ -88,6 +88,10 @@ id daarna in recepten.json, dan neemt de database het over en verdwijnt `in_app_
 
 Vanaf versie 2 migreert `store.js` oude gegevens: week vanaf woensdag, *la* wordt *kast* (flesjes naar *garage*),
 vrijdag vast kippenbout. Oude weken (vanaf maandag) blijven bewaard.
+
+Vanaf versie 3 (v0.6) begint de week op vrijdag: de migratie zet `weekStart` op 5. Wordt een week voor het eerst
+aangemaakt, dan neemt `week()` in `logic.js` dagen over die al in een andere week staan (zelfde datum). Zo blijft wat
+al gepland was staan als de eerste dag van de week verandert, ook als je dat later nog eens wijzigt in Instellingen.
 
 **Omrekenen:** hoeveelheden staan in `recepten.json` zoals in het originele recept, voor `porties` personen.
 De app vermenigvuldigt met `instellingen.personen / porties` (`factor` en `geschaald` in logic.js) en rondt af:
