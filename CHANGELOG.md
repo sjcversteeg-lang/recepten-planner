@@ -2,6 +2,14 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.8.1] – 2026-12-09
+
+### Gewijzigd
+- *Spaghetti met knoflook, rode pepers en gamba's*: 250 g cherrytomaatjes toegevoegd (hoeveelheid geschat, graag controleren).
+
+### Verwijderd
+- *Spaghetti met tomaat en garnalen*: stond zonder ingrediënten in de database.
+
 ## [0.8.0] – 2026-12-09
 
 Meer variatie in het weekvoorstel, op verzoek van Bas ("we krijgen vaak dezelfde recepten").

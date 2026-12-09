@@ -3790,29 +3790,6 @@
       "te_controleren": true
     },
     {
-      "id": "spaghetti-met-tomaat-en-garnalen",
-      "naam": "Spaghetti met tomaat en garnalen",
-      "soort": "hoofdgerecht",
-      "dieet": [
-        "vis"
-      ],
-      "basis": "pasta",
-      "bron": "handgeschreven lijst 2",
-      "porties": null,
-      "bereidingstijd_min": 25,
-      "bereidingstijd_max": 25,
-      "ingredienten": [],
-      "stappen": [],
-      "varianten": [],
-      "status": "alleen_naam",
-      "afgeleid": [
-        "basis 'pasta' uit de naam",
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
-      ],
-      "open_vragen": [],
-      "te_controleren": false
-    },
-    {
       "id": "couscous-met-geroosterde-bloemkool",
       "naam": "Couscous met geroosterde bloemkool",
       "soort": "hoofdgerecht",
@@ -10848,6 +10825,15 @@
           "voorraadkast": false
         },
         {
+          "naam": "cherrytomaatjes",
+          "hoeveelheid": 250,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "gehalveerd",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
           "naam": "platte peterselie",
           "hoeveelheid": 1,
           "hoeveelheid_max": null,
@@ -10895,7 +10881,7 @@
       ],
       "stappen": [
         "Breng de visbouillon in een diepe pan aan de kook en kook de spaghetti erin beetgaar.",
-        "Verhit een flinke scheut olijfolie in een grote, diepe koekenpan en bak de gamba's met de pepers, knoflook, zout en peper.",
+        "Verhit een flinke scheut olijfolie in een grote, diepe koekenpan en bak de gamba's met de pepers, knoflook, de cherrytomaatjes, zout en peper. Bak tot de tomaatjes zacht beginnen te worden.",
         "Schep de gare spaghetti uit de bouillon in de pan met gamba's en schep goed om.",
         "Voeg de peterselie toe en dien direct op."
       ],
@@ -10903,7 +10889,8 @@
       "status": "compleet",
       "afgeleid": [
         "tijd geschat",
-        "tip uit het boek: verse knoflook met een kort groen steeltje geeft de bouillon extra smaak"
+        "tip uit het boek: verse knoflook met een kort groen steeltje geeft de bouillon extra smaak",
+        "cherrytomaatjes toegevoegd op verzoek van Bas (2026-12-09); hoeveelheid 250 g geschat door Claude, graag controleren"
       ],
       "open_vragen": [],
       "te_controleren": true,
