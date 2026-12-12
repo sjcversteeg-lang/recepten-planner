@@ -409,14 +409,12 @@ export function productVoor(naam) {
   const k = kaal(naam);
   return PRODUCTEN.find(p => kaal(p.ingredient) === k || (p.ook || []).some(o => kaal(o) === k)) || null;
 }
-export const DUUR = 5; // euro per regel: daarboven markeren we de regel
 
-// Wat opvalt aan een regel: tips uit producten.json en dure regels. Voor de snelle controle van Inge.
+// Wat opvalt aan een regel: tips uit producten.json (nog geen bedraggrens, Bas 12-12-2026). Voor de snelle controle van Inge.
 function letOpVoor(regel) {
   const uit = [];
   const t = regel.product?.tip;
   if (t && regel.nodig >= t.vanaf) uit.push(t.tekst);
-  if (regel.prijs != null && regel.prijs >= DUUR) uit.push(`Duur: ${euro(regel.prijs)}`);
   return uit;
 }
 
