@@ -393,6 +393,33 @@ export function vasteNodig(data, startKey) {
   return (data.instellingen.vasteBoodschappen || []).filter(v => !v.laatst || v.laatst === startKey || dagenTussen(v.laatst, startKey) >= (Number(v.elkeWeken) || 1) * 7);
 }
 
+// ---------- Vaste productkeuze per ingrediënt (data/producten.json, sinds v0.9) ----------
+// Afgeleid uit de AH-facturen: welk AH-product we kopen, andere namen voor hetzelfde ingrediënt,
+// omrekening tussen eenheden en tips (bv. veel rode pepers → sambal). Wordt bij het starten geladen.
+let PRODUCTEN = [];
+export function zetProducten(p) { PRODUCTEN = Array.isArray(p?.producten) ? p.producten : []; }
+export async function laadProducten() {
+  try { const res = await fetch('data/producten.json', { cache: 'no-cache' }); if (res.ok) zetProducten(await res.json()); } catch { /* offline */ }
+}
+// Bijvoeglijke woorden die niets aan het product veranderen.
+const kaal = n => norm(n).replace(/\b(verse|vers|grote|kleine|middelgrote|biologische)\b/g, '').replace(/\s+/g, ' ').trim();
+// Stam om enkel- en meervoud samen te nemen (ui/uien, courgette/courgettes). Alleen als sleutel gebruikt.
+const stam = n => kaal(n).replace(/(en|s)$/, '');
+export function productVoor(naam) {
+  const k = kaal(naam);
+  return PRODUCTEN.find(p => kaal(p.ingredient) === k || (p.ook || []).some(o => kaal(o) === k)) || null;
+}
+export const DUUR = 5; // euro per regel: daarboven markeren we de regel
+
+// Wat opvalt aan een regel: tips uit producten.json en dure regels. Voor de snelle controle van Inge.
+function letOpVoor(regel) {
+  const uit = [];
+  const t = regel.product?.tip;
+  if (t && regel.nodig >= t.vanaf) uit.push(t.tekst);
+  if (regel.prijs != null && regel.prijs >= DUUR) uit.push(`Duur: ${euro(regel.prijs)}`);
+  return uit;
+}
+
 export function boodschappen(data, startKey) {
   const w = week(data, startKey);
   const regels = new Map();
@@ -401,20 +428,31 @@ export function boodschappen(data, startKey) {
     if (!r) continue;
     for (const i of r.ingredienten.map(x => geschaald(x, factor(data, r)))) {
       if (!i.naam) continue;
-      const key = norm(i.naam) + '|' + (i.eenheid || '');
-      if (!regels.has(key)) regels.set(key, { key, naam: i.naam, eenheid: i.eenheid || null, nodig: 0, onbekend: false, recepten: [], voorraadkast: i.voorraadkast, ah: { ...i.ah } });
+      const p = productVoor(i.naam);
+      let eenheid = i.eenheid || null, hoeveelheid = i.hoeveelheid;
+      if (p?.eenheid && eenheid !== p.eenheid && p.omreken?.[eenheid || ''] != null) {
+        if (hoeveelheid !== null) hoeveelheid = Number(hoeveelheid) * p.omreken[eenheid || ''];
+        eenheid = p.eenheid;
+      }
+      const key = (p ? 'p:' + norm(p.ingredient) : stam(i.naam)) + '|' + (eenheid || '');
+      if (!regels.has(key)) regels.set(key, { key, naam: p ? p.ingredient : kaal(i.naam) || i.naam, eenheid, nodig: 0, onbekend: false, recepten: [], perRecept: [], oud: new Set(), voorraadkast: i.voorraadkast, product: p, ah: { ...i.ah } });
       const regel = regels.get(key);
-      if (i.hoeveelheid === null) regel.onbekend = true; else regel.nodig += Number(i.hoeveelheid);
+      regel.oud.add(norm(i.naam) + '|' + (i.eenheid || ''));
+      if (hoeveelheid === null) regel.onbekend = true; else regel.nodig += Number(hoeveelheid);
       if (!regel.recepten.includes(r.naam)) regel.recepten.push(r.naam);
+      regel.perRecept.push({ recept: r.naam, tekst: hoeveelheidTekst(i) || '?' });
+      if (p) for (const k of ['productnummer', 'verpakking', 'verpakking_naam', 'prijs', 'ah_naam']) if (regel.ah[k] == null && p[k] != null) regel.ah[k] = p[k];
       for (const k of ['productnummer', 'verpakking', 'verpakking_naam', 'prijs']) if (regel.ah[k] == null && i.ah[k] != null) regel.ah[k] = i.ah[k];
     }
   }
   const uit = [];
   for (const regel of regels.values()) {
+    // Aanpassingen en voorraad van vóór v0.9 staan nog onder de oude naam (bv. 'uien' in plaats van 'ui').
+    if (!w.aanpassingen[regel.key]) { const k = [...regel.oud].find(k => w.aanpassingen[k]); if (k) w.aanpassingen[regel.key] = w.aanpassingen[k]; }
     const adj = w.aanpassingen[regel.key] || {};
     if (adj.weg) continue;
     regel.nodig = rond(regel.nodig);
-    const v = voorraadItem(data, regel.naam, regel.eenheid);
+    const v = voorraadItem(data, regel.naam, regel.eenheid) || [...regel.oud].filter(k => k.split('|')[1] === (regel.eenheid || '')).map(k => voorraadItem(data, k.split('|')[0], regel.eenheid)).find(Boolean);
     regel.inVoorraad = v ? v.hoeveelheid : 0;
     const tekort = Math.max(0, rond(regel.nodig - regel.inVoorraad));
     const verp = Number(regel.ah.verpakking) || 0;
@@ -434,6 +472,7 @@ export function boodschappen(data, startKey) {
     if (!regel.opVoorraad && regel.aantal === 0) regel.aantal = 1;
     regel.prijs = regel.ah.prijs != null ? regel.aantal * Number(regel.ah.prijs) : null;
     regel.afdeling = afdeling(regel);
+    regel.letOp = regel.opVoorraad ? [] : letOpVoor(regel);
     uit.push(regel);
   }
   for (const v of vasteNodig(data, startKey)) {
@@ -451,7 +490,8 @@ export function boodschappen(data, startKey) {
   const teKopen = uit.filter(r => !r.opVoorraad);
   const totaal = teKopen.reduce((s, r) => s + (r.prijs || 0), 0);
   const zonderPrijs = teKopen.filter(r => r.prijs === null).length;
-  return { regels: uit, teKopen, opVoorraad: uit.filter(r => r.opVoorraad), totaal, zonderPrijs };
+  const zonderProduct = teKopen.filter(r => !r.ah?.productnummer && !r.ah?.ah_naam).length;
+  return { regels: uit, teKopen, opVoorraad: uit.filter(r => r.opVoorraad), totaal, zonderPrijs, zonderProduct, letOp: teKopen.filter(r => r.letOp?.length) };
 }
 
 // Weeklijst om in een Claude-chat met de AH-koppeling (ah-mcp) te plakken.
@@ -466,12 +506,15 @@ export const MERKREGELS = [
   'Biologisch: kies de biologische variant (AH Biologisch of ander bio) als die er is, behalve bij groente, fruit, vlees en vis.',
   'Uitzonderingen die wel biologisch moeten: tomaten, komkommer, varkensvlees en gehakt.',
 ];
-export const AH_OPDRACHT = 'Zet dit in mijn AH-winkelmandje (ah_update_cart_item). Niet afrekenen, niets anders wijzigen. Regel = productnummer aantal naam. Onder Zoeken: kies het best passende product. ' + MERKREGELS.join(' ') + ' Meld kort wat niet lukte.';
+export const AH_OPDRACHT = 'Zet dit in mijn AH-winkelmandje (ah_update_cart_item). Niet afrekenen, niets anders wijzigen. Regel = productnummer aantal naam. Onder Vast: zoek precies dit product. Onder Zoeken: kies het best passende product. ' + MERKREGELS.join(' ') + ' Meld kort wat niet lukte, en geef per product dat je zelf zocht één regel: ingrediënt = productnummer productnaam.';
 export function ahTekst(lijst, label) {
   const verp = r => r.ah.verpakking ? `${r.koopEenheid} ${getal(r.ah.verpakking)} ${r.eenheid || ''}`.trim() : r.koopEenheid;
-  const met = lijst.teKopen.filter(r => r.ah.productnummer).map(r => `${r.ah.productnummer} ${r.aantal}x ${r.naam}`);
-  const zonder = lijst.teKopen.filter(r => !r.ah.productnummer).map(r => `${r.aantal}x ${r.naam} (${verp(r)})`);
-  return [AH_OPDRACHT, `Weeklijst ${label.split(' · ')[0]}`, ...met, ...(zonder.length ? ['Zoeken:', ...zonder] : [])].join('\n');
+  // Zonder bekende verpakking weten we niet hoeveel pakken het worden: dan geven we de benodigde hoeveelheid mee.
+  const vastRegel = r => r.ah.verpakking || r.vast || r.extra ? `${r.aantal}x ${r.ah.ah_naam || r.naam}` : `${r.ah.ah_naam || r.naam} (${getal(r.aantal)} ${r.eenheid === 'stuk' || !r.eenheid ? 'stuks' : r.eenheid} nodig)`;
+  const met = lijst.teKopen.filter(r => r.ah.productnummer).map(r => `${r.ah.productnummer} ${vastRegel(r)}`);
+  const vast = lijst.teKopen.filter(r => !r.ah.productnummer && r.ah.ah_naam).map(vastRegel);
+  const zonder = lijst.teKopen.filter(r => !r.ah.productnummer && !r.ah.ah_naam).map(r => `${r.aantal}x ${r.naam} (${verp(r)})`);
+  return [AH_OPDRACHT, `Weeklijst ${label.split(' · ')[0]}`, ...met, ...(vast.length ? ['Vast:', ...vast] : []), ...(zonder.length ? ['Zoeken:', ...zonder] : [])].join('\n');
 }
 
 // Boodschappen zijn binnen: op voorraad zetten en de lijst bewaren.

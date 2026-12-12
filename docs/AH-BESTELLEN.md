@@ -21,6 +21,12 @@ Zoeken:
 1x Spinazie (zak 400 g)
 ```
 
+## Vaste productkeuze (v0.9)
+
+`data/producten.json` legt per ingrediënt vast welk AH-product we kopen (uit de facturen), met andere namen, omrekening tussen eenheden en tips. In de weeklijst komen die producten onder **Vast:** met hun exacte AH-naam. Zonder bekende verpakking staat er `(320 g nodig)` in plaats van een aantal pakken.
+
+Feedbackloop: Claude meldt na het vullen per zelf gezocht product `ingrediënt = productnummer productnaam`. Geef die regels aan Claude in het project; die zet ze in producten.json (PR). Zo wordt het blok *Zoeken* elke week kleiner en hoeft Inge minder na te kijken. Facturen zelf komen nooit in de repo.
+
 ## Merkregels
 Vaste merkkeuzes van het gezin staan in `MERKREGELS` in `js/logic.js` en gaan mee in de opdracht bovenaan de lijst.
 - Vis in blik: altijd John West, op zonnebloemolie als die variant er is (Bas, 10-11-2026).

@@ -2,6 +2,20 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.9.0] – 2026-12-12
+
+Boodschappenlijst beter te controleren voordat hij naar AH gaat (bevindingen Bas en Inge na een paar testweken).
+
+### Toegevoegd
+- **data/producten.json**: vaste AH-productkeuze per ingrediënt, afgeleid uit de AH-facturen van oktober 2026 (alleen productnaam, prijs en verpakking; de facturen zelf staan niet in de repo). Met andere namen voor hetzelfde ingrediënt (rode chilipeper, Spaanse peper, rode lombok → rode peper), omrekening tussen eenheden (tomatenpuree in el/tl/blik → gram) en tips.
+- Per regel op de boodschappenlijst: het totaal en per recept hoeveel (bv. *Totaal 15: Oosterse witlof 2 · Rode currypasta 3 · …*) en het AH-product dat we kiezen.
+- **Let op**-markering: tip als er veel van iets nodig is (vanaf 4 rode pepers: gebruik in 1 of 2 recepten sambal oelek) en regels van € 5 of meer.
+- Knop **Snelle controle**: alleen de let-op-regels en de regels zonder vast product. Bedoeld voor de laatste controle van Inge.
+- Weeklijst voor Claude: nieuw blok *Vast:* met de exacte AH-productnaam; zonder bekende verpakking staat de benodigde hoeveelheid erbij in plaats van een aantal pakken. Claude meldt per zelf gezocht product het productnummer terug, zodat we producten.json kunnen aanvullen.
+
+### Gewijzigd
+- Ingrediënten die alleen in enkel-/meervoud of een bijvoeglijk woord verschillen (ui/uien, verse gember/gember, courgette/courgettes) staan nu op één regel. Aanvinkingen en voorraad onder de oude naam blijven gelden.
+
 ## [0.8.2] – 2026-12-09
 
 Wijzigingen die Bas in de Google Drive-recepten had gemaakt, staan nu ook in de app (recepten.json). Alle Drive-docs die na het uploaden zijn aangepast, zijn nagelopen.

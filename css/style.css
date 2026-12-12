@@ -82,6 +82,7 @@ main {
 .rij .naam.leeg { color: var(--zacht); font-style: italic; }
 .rij .naam.vrij { font-style: italic; }
 .rij .klein { color: var(--zacht); font-size: 14px; display: block; overflow: hidden; text-overflow: ellipsis; }
+.rij .klein.letop { color: var(--oranje); font-weight: 600; }
 .rij .rechts { color: var(--zacht); flex: none; display: flex; gap: 6px; align-items: center; }
 
 .sectie { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--zacht); font-weight: 600; margin: 24px 0 4px; }
