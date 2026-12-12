@@ -2,14 +2,141 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
-## [0.2.1] – 2026-11-10
+## [0.9.1] – 2026-12-12
+
+Werk uit november (PR 5) bijgewerkt naar de huidige app.
 
 ### Toegevoegd
 - Recepten *Zelfgemaakte pizza*, *Vegetarische roti met aardappel en snijbonen* en *Massaman curry met kikkererwten, pompoen en rijst*.
-- Regel: verse pasta wordt alleen voorgesteld als die bij AH 1+1 gratis is (invullen bij de aanbiedingen).
+- Regel: verse pasta (ravioli, tortellini, verse gnocchi …) wordt alleen voorgesteld als die bij AH 1+1 gratis is. Vul bij de aanbiedingen bijvoorbeeld *verse pasta 1+1* in.
+
+### Vervallen
+- De losse biologisch-lijst uit november (knoflook, diepvries spinazie, diepvries sperziebonen …) is niet overgenomen: de biologisch-regel uit v0.8 (docs/AH-BESTELLEN.md) geldt.
+
+## [0.8.2] – 2026-12-09
+
+Wijzigingen die Bas in de Google Drive-recepten had gemaakt, staan nu ook in de app (recepten.json). Alle Drive-docs die na het uploaden zijn aangepast, zijn nagelopen.
 
 ### Gewijzigd
-- Kappertjes, tomatenblokjes, knoflook, diepvries spinazie, snoeptomaatjes en diepvries sperziebonen staan op de boodschappenlijst als AH Biologisch.
+- *Broodje hamburger*: 625 g half-om-half voor 5 burgers, toppings (tomaat, ijsbergsla, spek, cheddar), saus en ingelegde uien; eieren en rundergehakt eruit.
+- *Snijbonenkorma met gekookt ei*: 5 eieren in plaats van vegetarische kipstukjes, met rijst.
+- *Moussaka*: 4 aubergines, groot blikje tomatenpuree, salade erbij (ijsbergsla, paprika, olijven, feta).
+- *Geroosterde bloemkool met linzendahl*: 5 personen, naanbrood, boemboe met staafmixer, oven 220 °C.
+- *Paella*: saffraan moet gekocht worden (niet meer uit de voorraadkast).
+- *Bami*, *Broccoli met pasta en pesto*, *Oosterse witlof*: volledige recepten uit Drive (stonden alleen als naam of half in de app).
+
+### Toegevoegd
+- *Bami met vega kipstukjes* (stond alleen in Drive).
+- docs/RECEPTEN-SYNC.md: zo komen Drive-wijzigingen voortaan in de app.
+
+## [0.8.1] – 2026-12-09
+
+### Gewijzigd
+- *Spaghetti met knoflook, rode pepers en gamba's*: 250 g cherrytomaatjes toegevoegd (hoeveelheid geschat, graag controleren).
+
+### Verwijderd
+- *Spaghetti met tomaat en garnalen*: stond zonder ingrediënten in de database.
+
+## [0.8.0] – 2026-12-09
+
+Meer variatie in het weekvoorstel, op verzoek van Bas ("we krijgen vaak dezelfde recepten").
+
+### Toegevoegd
+- Vrije tekst op een dag in plaats van een recept, bijvoorbeeld *afhalen* (wens Bas). Tik op de dag, typ de tekst in het zoekveld en kies *"…" als vrije tekst*. Zo'n dag heeft geen ingrediënten, komt niet op de boodschappenlijst en wordt door *Voorstel* overgeslagen. *Leegmaken* haalt de tekst weg.
+
+- Regel voor biologisch in de opdracht van *Kopieer weeklijst* (wens Bas): alles biologisch, behalve groente, fruit, vlees en vis; tomaten, komkommer, varkensvlees en gehakt wel biologisch. Zie docs/AH-BESTELLEN.md.
+
+### Gewijzigd
+- Het voorstel kiest niet meer steeds het recept met de hoogste score. De app loot tussen alle recepten die goed genoeg scoren (hoogstens 25 punten onder de beste); een hogere score geeft een grotere kans. Alle regels (weekmix, niet herhalen binnen 2 weken, groente 1x per week, max. 1 nieuw recept) blijven gelden.
+- Voetbal weegt minder zwaar: snel recept + 20 (was + 30). Een recept zonder bekende bereidingstijd telt niet meer als langzaam; alleen recepten van meer dan 45 minuten krijgen − 20.
+- Bereidingstijd geschat voor de 42 recepten die nog geen tijd hadden (in `data/recepten.json`, vermeld onder *afgeleid*; graag controleren).
+
+### Waarom
+Een simulatie van 8 weken liet zien dat maar ongeveer 38 van de 90 hoofdgerechten voorbijkwamen; op voetbaldagen dongen maar zo'n 12 recepten mee (vlees: alleen Ore-are en Kip madras). Na deze versie zijn dat er ongeveer 45 van de 48 vrije avonden in 8 weken, en geen gerecht komt vaker dan om de 3 à 4 weken terug.
+
+## [0.7.1] – 2026-12-09
+
+### Gewijzigd
+- Inloggen gaat met een link in de e-mail in plaats van een code. Het gratis Supabase-plan laat de e-mailtekst niet aanpassen, dus een code kon niet. Stap *e-mailtemplates* uit docs/SUPABASE.md is vervallen.
+
+## [0.7.0] – 2026-12-09
+
+Het hele gezin deelt dezelfde gegevens, op verzoek van Bas: plannen op de laptop, koken met de telefoon.
+
+### Toegevoegd
+- Gedeelde opslag in Supabase (gratis, EU). Weekmenu, boodschappenlijsten, voorraad, eetgeschiedenis, hartjes en sterren, instellingen en zelf ingevoerde recepten zijn op elk apparaat hetzelfde.
+- Inlogscherm met e-mailcode. Alleen e-mailadressen van het gezin hebben toegang (Row Level Security).
+- De eerste die inlogt neemt de planning van zijn apparaat mee. Wat op een ander apparaat stond blijft te downloaden via *Instellingen → Gedeelde opslag*.
+- De app haalt wijzigingen van anderen op bij openen, bij terugkomen in beeld en elke minuut. Zonder internet werkt hij door en verstuurt hij later.
+- Instellen, iemand toevoegen en hervatten na een pauze: docs/SUPABASE.md.
+
+### Gewijzigd
+- *Alles wissen* wist bij gedeelde opslag voor het hele gezin (de vraag zegt dat nu).
+- Zonder ingevulde js/config.js werkt de app zoals v0.6: alles op het apparaat zelf.
+
+## [0.6.0] – 2026-12-09
+
+De week begint op vrijdag, op verzoek van Bas.
+
+### Gewijzigd
+- De week loopt nu van vrijdag tot en met donderdag (was woensdag tot en met dinsdag). Geldt voor het weekmenu, het voorstel, de boodschappenlijst en *Inplannen*.
+- Bestaande gegevens worden automatisch omgezet (gegevensversie 3): de eerste dag van de week wordt vrijdag.
+- Instelling heet nu *Eerste dag van de week* (was *De week begint op (bezorgdag)*). Je kunt er nog steeds elke dag kiezen.
+
+### Opgelost
+- Als de eerste dag van de week verandert, blijven al geplande dagen staan: ze verschijnen in de nieuwe week waar hun datum in valt.
+
+## [Onuitgebracht] – 2026-11-23
+
+### Toegevoegd
+- Recept "Romige truffelgnocchi met champignons en spek" (TikTok Bart Smulders), omgerekend naar 5 personen. Receptendatabase nu 109 recepten.
+
+## [Onuitgebracht] – 2026-11-16
+
+### Gewijzigd
+- Recept *Macaroni* aangevuld (Bas): 320 g macaroni, 500 g biologisch rundergehakt, 1 courgette, 1 bakje champignons (250 g), 210 g tomatenpuree (groot + klein blikje), kruiden uit eigen voorraad en 5 korte bereidingsstappen. Status nu *compleet*.
+
+## [0.5.0] – 2026-11-10
+
+Boodschappen doorzetten naar AH duidelijker gemaakt.
+
+### Gewijzigd
+- *Kopieer weeklijst*: de opdracht voor Claude staat nu bovenaan de gekopieerde lijst. Daardoor is het project "Boodschappen AH" in Claude Desktop niet meer nodig; een gewone nieuwe chat met alleen de koppeling *ah* aan is genoeg.
+- Na het kopiëren opent een venster met de stappen: waar je plakt, inloggen bij AH, en dat je zelf afrekent in de AH-app.
+- Merkregel: vis in blik altijd van John West, op zonnebloemolie als die variant er is (staat in de opdracht voor Claude, `MERKREGELS` in `js/logic.js`).
+- Nieuw document `docs/AH-BESTELLEN.md`: hoe de lijst in het AH-mandje komt, en waarom Claude niet zelf in de browser klikt.
+
+## [0.4.0] – 2026-11-10
+
+Zelf een recept toevoegen, op verzoek van Bas.
+
+### Toegevoegd
+- *Recept toevoegen*: knop + bij Recepten, en een knop onder de zoekresultaten als een recept er niet bij staat (de naam die je zocht staat al ingevuld). Ook in het venster van een dag: het nieuwe recept wordt dan meteen op die dag ingepland.
+- Invoer: naam, vis/vlees/vega, basis, voor hoeveel personen, kooktijd, ingrediënten (één per regel, bijv. *400 g kipfilet* of *2 tenen knoflook, fijngesneden*), bereiding (één stap per regel) en bron. De app laat zien hoe hij de ingrediënten leest; tik een ingrediënt aan om *uit de kast* aan of uit te zetten.
+- De app maakt er hetzelfde uniforme formaat van als de receptendatabase (dieet, basis, ingrediënten met hoeveelheid en eenheid, stappen, status *concept*, open vragen voor wat nog ontbreekt). Een nieuw recept telt als *Nieuw* tot het 4 hartjes heeft.
+- Alle recepten uit Notion staan nu in de database (72 recepten). Nieuw: kikkererwtensalade met feta, aardappelgratin, pizzadeeg, kaasbroodjes, paté en croûte en Thaise groene currypasta.
+- Nieuw veld `soort` per recept: hoofdgerecht, bijgerecht, basisrecept, snack of feestgerecht. Het weekvoorstel kiest alleen hoofdgerechten. Filter *Bijgerecht, snack, basis* bij Recepten.
+- Eigen recepten hebben het label *eigen* en kunnen worden aangepast, verwijderd en *doorgegeven*: dat kopieert een korte tekst om in de chat met Claude te plakken, die het recept in `data/recepten.json` zet zodat het op alle telefoons komt.
+
+### Gewijzigd
+- `data/recepten.json` gelijkgetrokken met de receptendatabase in de projectbestanden (samengevoegde *Geroosterde bloemkool met linzendahl*, 31 okt).
+
+### Bekende beperkingen
+- Een zelf toegevoegd recept staat tot het doorgeven alleen op het apparaat waarop je het invoerde.
+- Een foto van een recept omzetten kan nog niet; dat komt in versie 1.0 (zie backlog).
+
+## [0.3.0] – 2026-11-10
+
+Voorstel verbeterd op verzoek van Bas.
+
+### Toegevoegd
+- Knop *Ander voorstel (nog …)* bij een dag: geeft een ander gerecht voor alleen die dag.
+- Elke groente hoogstens één keer per week (bijv. niet twee keer bloemkool). Uitgezonderd: paprika, champignon, ui, knoflook, tomaat, courgette en wortel.
+- Per dag hoogstens 5 verschillende voorstellen (ook via leegmaken en opnieuw *Voorstel*). Daarna meldt de app dat je zelf een recept zoekt.
+
+### Gewijzigd
+- Geen gerechten voorstellen die in de afgelopen twee weken gegeten zijn of op het menu stonden (was: alleen vorige week, en dat was een strafpunt in plaats van een harde regel). Vrijdag kippenbout blijft vast.
+- Na leegmaken en opnieuw *Voorstel* kwam vaak hetzelfde gerecht terug. Nu komt er elke keer een ander gerecht.
 
 ## [0.2.0] – 2026-10-30
 

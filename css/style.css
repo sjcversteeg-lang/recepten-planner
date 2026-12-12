@@ -80,6 +80,7 @@ main {
 .rij .hoofd { flex: 1; min-width: 0; }
 .rij .naam { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .rij .naam.leeg { color: var(--zacht); font-style: italic; }
+.rij .naam.vrij { font-style: italic; }
 .rij .klein { color: var(--zacht); font-size: 14px; display: block; overflow: hidden; text-overflow: ellipsis; }
 .rij .rechts { color: var(--zacht); flex: none; display: flex; gap: 6px; align-items: center; }
 
@@ -94,6 +95,7 @@ main {
 
 /* Chips (filters) */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }
 .chip { border: 1px solid var(--lijn); background: var(--bg); border-radius: 999px; padding: 7px 14px; white-space: nowrap; cursor: pointer; font-size: 14px; }
 .chip.aan { background: var(--tekst); color: #fff; border-color: var(--tekst); }
 
