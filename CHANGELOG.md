@@ -7,7 +7,7 @@ Alle wijzigingen per versie. Nieuwste bovenaan.
 Boodschappenlijst beter te controleren voordat hij naar AH gaat (bevindingen Bas en Inge na een paar testweken).
 
 ### Toegevoegd
-- **data/producten.json**: vaste AH-productkeuze per ingrediënt, afgeleid uit de AH-facturen van oktober 2026 (alleen productnaam, prijs en verpakking; de facturen zelf staan niet in de repo). Met andere namen voor hetzelfde ingrediënt (rode chilipeper, Spaanse peper, rode lombok → rode peper), omrekening tussen eenheden (tomatenpuree in el/tl/blik → gram) en tips.
+- **data/producten.json**: vaste AH-productkeuze voor 61 ingrediënten (57 met productnummer: het product dat we het vaakst kochten volgens ah.nl *Eerder gekocht*), aangevuld met de AH-facturen van oktober 2026 (alleen productnaam, prijs en verpakking; de facturen zelf staan niet in de repo). Met andere namen voor hetzelfde ingrediënt (rode chilipeper, Spaanse peper, rode lombok → rode peper), omrekening tussen eenheden (tomatenpuree in el/tl/blik → gram) en tips.
 - Per regel op de boodschappenlijst: het totaal en per recept hoeveel (bv. *Totaal 15: Oosterse witlof 2 · Rode currypasta 3 · …*) en het AH-product dat we kiezen.
 - **Let op**-markering: tip als er veel van iets nodig is (vanaf 4 rode pepers: gebruik in 1 of 2 recepten sambal oelek) Nog geen grens voor dure regels: eerst feedback van Inge.
 - Knop **Snelle controle**: alleen de let-op-regels en de regels zonder vast product. Bedoeld voor de laatste controle van Inge.

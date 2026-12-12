@@ -1,51 +1,823 @@
 {
-  "uitleg": "Vaste AH-productkeuze per ingrediënt. Afgeleid uit de AH-facturen van oktober 2026 (alleen productnaam, prijs en verpakking; de facturen zelf staan niet in de repo). ook = andere namen in recepten die hetzelfde ingrediënt zijn. omreken = hoeveel van 'eenheid' in 1 el/tl/blik enz. zit, zodat regels met verschillende eenheden samengaan. tip = advies als je vanaf een bepaalde hoeveelheid nodig hebt. productnummer vullen we aan uit de AH-bestelgeschiedenis. controleren = nog niet door Bas of Inge nagekeken.",
+  "uitleg": "Vaste AH-productkeuze per ingrediënt. Afgeleid uit de AH-facturen van oktober 2026 (alleen productnaam, prijs en verpakking; de facturen zelf staan niet in de repo). ook = andere namen in recepten die hetzelfde ingrediënt zijn. omreken = hoeveel van 'eenheid' in 1 el/tl/blik enz. zit, zodat regels met verschillende eenheden samengaan. tip = advies als je vanaf een bepaalde hoeveelheid nodig hebt. productnummer = AH-product dat we het vaakst kochten (ah.nl Eerder gekocht, gesorteerd op hoe vaak, 12-12-2026). controleren = nog niet door Bas of Inge nagekeken.",
   "bijgewerkt": "2026-12-12",
   "producten": [
-    { "ingredient": "rode peper", "ook": ["rode chilipeper", "rode chilipepers", "spaanse peper", "spaanse pepers", "rode lombok", "rode lomboks", "rode pepers"], "eenheid": "stuk", "ah_naam": "AH Rode peper", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 0.49, "tip": { "vanaf": 4, "tekst": "Veel verse pepers. Gebruik in 1 of 2 recepten sambal oelek (1 tl per peper), dat scheelt geld." }, "controleren": true },
-    { "ingredient": "ui", "ook": ["uien", "gele ui", "gele uien"], "eenheid": "stuk", "ah_naam": "AH Gele uien", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "knoflook", "ook": ["knoflookteen", "knoflooktenen", "teentje knoflook", "teentjes knoflook"], "eenheid": "teen", "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "gember", "ook": ["gemberwortel", "stukje gember"], "eenheid": "stuk", "omreken": { "tl": 0.1, "g": 0.02 }, "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "peterselie", "ook": ["platte peterselie", "bladpeterselie", "verse platte peterselie"], "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "koriander", "ook": ["korianderblad"], "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "lente-ui", "ook": ["lente-uitjes", "lente-uitje", "bosui", "bosuitjes", "bosuitje", "lenteui", "lente-uien"], "eenheid": "stuk", "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "sjalot", "ook": ["sjalotten", "sjalotjes"], "eenheid": "stuk", "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "ei", "ook": ["eieren", "scharrelei", "scharreleieren"], "eenheid": "stuk", "ah_naam": "AH Verse scharreleieren M", "productnummer": null, "verpakking": null, "verpakking_naam": "doos", "prijs": null, "controleren": true },
-    { "ingredient": "komkommer", "ook": ["komkommers"], "eenheid": "stuk", "ah_naam": "AH Biologisch Komkommer", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 1.29, "controleren": true },
-    { "ingredient": "tomaat", "ook": ["tomaten", "trostomaten", "trostomaat"], "eenheid": "stuk", "ah_naam": "AH Biologisch Trostomaten", "productnummer": null, "verpakking": null, "verpakking_naam": "verpakking", "prijs": null, "controleren": true },
-    { "ingredient": "tomatenpuree", "ook": [], "eenheid": "g", "omreken": { "el": 15, "tl": 5, "blik": 70 }, "ah_naam": "AH Biologisch Tomatenpuree", "productnummer": null, "verpakking": null, "verpakking_naam": "blik", "prijs": null, "controleren": true },
-    { "ingredient": "tomatenblokjes", "ook": ["tomaten in blokjes", "blokjes tomaat"], "eenheid": "blik", "omreken": { "g": 0.0025, "ml": 0.0025 }, "ah_naam": "AH Biologisch Tomatenblokjes", "productnummer": null, "verpakking": 1, "verpakking_naam": "blik", "prijs": null, "controleren": true },
-    { "ingredient": "rundergehakt", "ook": [], "eenheid": "g", "ah_naam": "AH Biologisch Rundergehakt 500g", "productnummer": null, "verpakking": 500, "verpakking_naam": "pak", "prijs": 8.09, "controleren": true },
-    { "ingredient": "bloemkool", "ook": [], "eenheid": "stuk", "ah_naam": "AH Bloemkool", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 1.49, "controleren": true },
-    { "ingredient": "broccoli", "ook": [], "eenheid": "stuk", "ah_naam": "AH Broccoli", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 0.99, "controleren": true },
-    { "ingredient": "courgette", "ook": ["courgettes"], "eenheid": "stuk", "ah_naam": "AH Courgette", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 0.79, "controleren": true },
-    { "ingredient": "prei", "ook": ["preien"], "eenheid": "stuk", "ah_naam": "AH Prei", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 0.59, "controleren": true },
-    { "ingredient": "ijsbergsla", "ook": [], "eenheid": "stuk", "ah_naam": "AH Ijsbergsla", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 1.15, "controleren": true },
-    { "ingredient": "wortel", "ook": ["wortels", "winterpeen", "winterpenen"], "eenheid": "stuk", "ah_naam": "AH Biologisch Winterpeen", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "champignons", "ook": ["witte champignons", "champignon"], "eenheid": "g", "ah_naam": "AH Witte champignons", "productnummer": null, "verpakking": 250, "verpakking_naam": "bakje", "prijs": 1.69, "controleren": true },
-    { "ingredient": "rode paprika", "ook": ["puntpaprika", "rode puntpaprika"], "eenheid": "stuk", "ah_naam": "AH Sweet Palermo rode puntpaprika", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "spinazie", "ook": ["bladspinazie"], "eenheid": "g", "ah_naam": null, "productnummer": null, "verpakking": null, "verpakking_naam": null, "prijs": null, "controleren": true },
-    { "ingredient": "kruimige aardappelen", "ook": ["kruimige aardappel"], "eenheid": "kg", "omreken": { "g": 0.001 }, "ah_naam": "AH Biologisch Iets kruimige aardappelen", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "kokosmelk", "ook": [], "eenheid": "ml", "ah_naam": "AH Biologisch Kokosmelk", "productnummer": null, "verpakking": 400, "verpakking_naam": "blik", "prijs": 1.34, "controleren": true },
-    { "ingredient": "kookroom", "ook": [], "eenheid": "ml", "omreken": { "g": 1 }, "ah_naam": "AH Kookroom", "productnummer": null, "verpakking": 250, "verpakking_naam": "pak", "prijs": 0.99, "controleren": true },
-    { "ingredient": "geraspte kaas", "ook": ["geraspte cheddar", "cheddar geraspt"], "eenheid": "g", "ah_naam": "AH Cheddar geraspte kaas", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "parmezaanse kaas", "ook": ["parmezaan", "grana padano", "parmezaanse kaas geraspt"], "eenheid": "g", "ah_naam": "AH Italiaanse grana padano 32+ stuk", "productnummer": null, "verpakking": null, "verpakking_naam": "stuk", "prijs": 3.55, "controleren": true },
-    { "ingredient": "feta", "ook": ["griekse feta", "fetakaas"], "eenheid": "g", "ah_naam": "AH Griekse feta", "productnummer": null, "verpakking": 200, "verpakking_naam": "stuk", "prijs": 1.89, "controleren": true },
-    { "ingredient": "kappertjes", "ook": [], "ah_naam": "AH Biologisch Kappertjes", "productnummer": null, "verpakking": null, "verpakking_naam": "pot", "prijs": null, "controleren": true },
-    { "ingredient": "limoen", "ook": ["limoenen"], "eenheid": "stuk", "ah_naam": "AH Biologisch Limoenen", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "kidneybonen", "ook": ["rode kidneybonen"], "ah_naam": "AH Terra Biologisch kidneybonen", "productnummer": null, "verpakking": null, "verpakking_naam": "blik", "prijs": null, "controleren": true },
-    { "ingredient": "zwarte bonen", "ook": [], "ah_naam": "AH Terra Zwarte bonen", "productnummer": null, "verpakking": null, "verpakking_naam": "blik", "prijs": null, "controleren": true },
-    { "ingredient": "rode linzen", "ook": [], "ah_naam": "AH Terra Biologisch rode linzen", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "vegetarische kipstukjes", "ook": ["vega kipstukjes", "plantaardige kipstukjes"], "eenheid": "g", "ah_naam": "AH Terra Plantaardige kipstukjes", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "kipfilet", "ook": ["kipfilets"], "eenheid": "g", "ah_naam": "AH Scharrel kipfilet naturel", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "kipdijfilet", "ook": ["kippendij", "kippendijen", "kippendijfilet"], "eenheid": "g", "omreken": { "kg": 1000 }, "ah_naam": "AH Scharrel kipdijfilet", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "kippenbout", "ook": ["kippenbouten"], "eenheid": "stuk", "ah_naam": "AH Scharrel kippenbouten", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "taugé", "ook": ["tauge"], "ah_naam": "AH Taugé", "productnummer": null, "verpakking": null, "verpakking_naam": "zak", "prijs": null, "controleren": true },
-    { "ingredient": "salie", "ook": ["verse salie", "salieblaadjes"], "ah_naam": "AH Salie", "productnummer": null, "verpakking": null, "verpakking_naam": "bakje", "prijs": 1.29, "controleren": true },
-    { "ingredient": "risottorijst", "ook": ["risotto rijst", "arboriorijst"], "eenheid": "g", "ah_naam": "AH Risotto rijst", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "spaghetti", "ook": [], "eenheid": "g", "ah_naam": "AH Spaghetti", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "macaroni", "ook": [], "eenheid": "g", "ah_naam": "AH Macaroni volkoren", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true },
-    { "ingredient": "chinese kool", "ook": [], "eenheid": "stuk", "ah_naam": "AH Chinese kool", "productnummer": null, "verpakking": 1, "verpakking_naam": "stuk", "prijs": 1.85, "controleren": true },
-    { "ingredient": "pangasiusfilet", "ook": ["pangasius"], "ah_naam": "AH Pangasiusfilet", "productnummer": null, "verpakking": null, "verpakking_naam": "pak", "prijs": null, "controleren": true }
+    {
+      "ingredient": "rode peper",
+      "ook": [
+        "rode chilipeper",
+        "rode chilipepers",
+        "spaanse peper",
+        "spaanse pepers",
+        "rode lombok",
+        "rode lomboks",
+        "rode pepers"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Rode peper",
+      "productnummer": 387770,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 0.49,
+      "tip": {
+        "vanaf": 4,
+        "tekst": "Veel verse pepers. Gebruik in 1 of 2 recepten sambal oelek (1 tl per peper), dat scheelt geld."
+      },
+      "controleren": true
+    },
+    {
+      "ingredient": "ui",
+      "ook": [
+        "uien",
+        "gele ui",
+        "gele uien"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Gele uien",
+      "productnummer": 4083,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "knoflook",
+      "ook": [
+        "knoflookteen",
+        "knoflooktenen",
+        "teentje knoflook",
+        "teentjes knoflook"
+      ],
+      "eenheid": "teen",
+      "ah_naam": "AH Biologisch Knoflook",
+      "productnummer": 185774,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "gember",
+      "ook": [
+        "gemberwortel",
+        "stukje gember"
+      ],
+      "eenheid": "stuk",
+      "omreken": {
+        "tl": 0.1,
+        "g": 0.02
+      },
+      "ah_naam": "AH Biologisch Gember",
+      "productnummer": 104818,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "peterselie",
+      "ook": [
+        "platte peterselie",
+        "bladpeterselie",
+        "verse platte peterselie"
+      ],
+      "ah_naam": "AH Peterselie",
+      "productnummer": 611646,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "koriander",
+      "ook": [
+        "korianderblad"
+      ],
+      "ah_naam": "AH Koriander",
+      "productnummer": 238968,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "lente-ui",
+      "ook": [
+        "lente-uitjes",
+        "lente-uitje",
+        "bosui",
+        "bosuitjes",
+        "bosuitje",
+        "lenteui",
+        "lente-uien"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": null,
+      "productnummer": null,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "sjalot",
+      "ook": [
+        "sjalotten",
+        "sjalotjes"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Sjalotten",
+      "productnummer": 525846,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "ei",
+      "ook": [
+        "eieren",
+        "scharrelei",
+        "scharreleieren"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Verse scharreleieren M",
+      "productnummer": 130273,
+      "verpakking": null,
+      "verpakking_naam": "doos",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "komkommer",
+      "ook": [
+        "komkommers"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Biologisch Komkommer",
+      "productnummer": 101130,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 1.29,
+      "controleren": true
+    },
+    {
+      "ingredient": "tomaat",
+      "ook": [
+        "tomaten",
+        "trostomaten",
+        "trostomaat"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Biologisch Trostomaten",
+      "productnummer": 389076,
+      "verpakking": null,
+      "verpakking_naam": "verpakking",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "tomatenpuree",
+      "ook": [],
+      "eenheid": "g",
+      "omreken": {
+        "el": 15,
+        "tl": 5,
+        "blik": 70
+      },
+      "ah_naam": "AH Biologisch Tomatenpuree",
+      "productnummer": 556739,
+      "verpakking": null,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "tomatenblokjes",
+      "ook": [
+        "tomaten in blokjes",
+        "blokjes tomaat"
+      ],
+      "eenheid": "blik",
+      "omreken": {
+        "g": 0.0025,
+        "ml": 0.0025
+      },
+      "ah_naam": "AH Biologisch Tomatenblokjes",
+      "productnummer": 395307,
+      "verpakking": 1,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "rundergehakt",
+      "ook": [],
+      "eenheid": "g",
+      "ah_naam": "AH Biologisch Rundergehakt 500g",
+      "productnummer": 436753,
+      "verpakking": 500,
+      "verpakking_naam": "pak",
+      "prijs": 8.09,
+      "controleren": true
+    },
+    {
+      "ingredient": "bloemkool",
+      "ook": [],
+      "eenheid": "stuk",
+      "ah_naam": "AH Bloemkool",
+      "productnummer": 4183,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 1.49,
+      "controleren": true
+    },
+    {
+      "ingredient": "broccoli",
+      "ook": [],
+      "eenheid": "stuk",
+      "ah_naam": "AH Broccoli",
+      "productnummer": 4177,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 0.99,
+      "controleren": true
+    },
+    {
+      "ingredient": "courgette",
+      "ook": [
+        "courgettes"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Courgette",
+      "productnummer": 4164,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 0.79,
+      "controleren": true
+    },
+    {
+      "ingredient": "prei",
+      "ook": [
+        "preien"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Prei",
+      "productnummer": 171425,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 0.59,
+      "controleren": true
+    },
+    {
+      "ingredient": "ijsbergsla",
+      "ook": [],
+      "eenheid": "stuk",
+      "ah_naam": "AH Ijsbergsla",
+      "productnummer": 4099,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 1.15,
+      "controleren": true
+    },
+    {
+      "ingredient": "wortel",
+      "ook": [
+        "wortels",
+        "winterpeen",
+        "winterpenen"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Biologisch Winterpeen",
+      "productnummer": 561136,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "champignons",
+      "ook": [
+        "witte champignons",
+        "champignon"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Witte champignons",
+      "productnummer": 4169,
+      "verpakking": 250,
+      "verpakking_naam": "bakje",
+      "prijs": 1.69,
+      "controleren": true
+    },
+    {
+      "ingredient": "rode paprika",
+      "ook": [
+        "puntpaprika",
+        "rode puntpaprika"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Sweet Palermo rode puntpaprika",
+      "productnummer": 579310,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "spinazie",
+      "ook": [
+        "bladspinazie"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Biologisch Bladspinazie deelblokjes",
+      "productnummer": 409997,
+      "verpakking": null,
+      "verpakking_naam": null,
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kruimige aardappelen",
+      "ook": [
+        "kruimige aardappel"
+      ],
+      "eenheid": "kg",
+      "omreken": {
+        "g": 0.001
+      },
+      "ah_naam": "AH Biologisch Iets kruimige aardappelen",
+      "productnummer": null,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kokosmelk",
+      "ook": [],
+      "eenheid": "ml",
+      "ah_naam": "AH Biologisch Kokosmelk",
+      "productnummer": 449942,
+      "verpakking": 400,
+      "verpakking_naam": "blik",
+      "prijs": 1.34,
+      "controleren": true
+    },
+    {
+      "ingredient": "kookroom",
+      "ook": [],
+      "eenheid": "ml",
+      "omreken": {
+        "g": 1
+      },
+      "ah_naam": "AH Kookroom 20%",
+      "productnummer": 475117,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": 0.99,
+      "controleren": true
+    },
+    {
+      "ingredient": "geraspte kaas",
+      "ook": [
+        "geraspte cheddar",
+        "cheddar geraspt"
+      ],
+      "eenheid": "g",
+      "ah_naam": "De Zaanse Hoeve Pittig 45+ geraspt",
+      "productnummer": 193770,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "parmezaanse kaas",
+      "ook": [
+        "parmezaan",
+        "grana padano",
+        "parmezaanse kaas geraspt"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Italiaanse grana padano 32+ stuk",
+      "productnummer": 462470,
+      "verpakking": null,
+      "verpakking_naam": "stuk",
+      "prijs": 3.55,
+      "controleren": true
+    },
+    {
+      "ingredient": "feta",
+      "ook": [
+        "griekse feta",
+        "fetakaas"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Griekse feta",
+      "productnummer": 462469,
+      "verpakking": 200,
+      "verpakking_naam": "stuk",
+      "prijs": 1.89,
+      "controleren": true
+    },
+    {
+      "ingredient": "kappertjes",
+      "ook": [],
+      "ah_naam": "AH Biologisch Kappertjes",
+      "productnummer": 577543,
+      "verpakking": null,
+      "verpakking_naam": "pot",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "limoen",
+      "ook": [
+        "limoenen"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Biologisch Limoenen",
+      "productnummer": 443462,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kidneybonen",
+      "ook": [
+        "rode kidneybonen"
+      ],
+      "ah_naam": "AH Terra Biologisch kidneybonen",
+      "productnummer": 168814,
+      "verpakking": null,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "zwarte bonen",
+      "ook": [],
+      "ah_naam": "AH Terra Zwarte bonen",
+      "productnummer": 188265,
+      "verpakking": null,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "rode linzen",
+      "ook": [],
+      "ah_naam": "AH Terra Biologisch rode linzen",
+      "productnummer": 469879,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "vegetarische kipstukjes",
+      "ook": [
+        "vega kipstukjes",
+        "plantaardige kipstukjes"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Terra Plantaardige kipstukjes",
+      "productnummer": 580545,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kipfilet",
+      "ook": [
+        "kipfilets"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Scharrel kipfilet naturel",
+      "productnummer": 543332,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kipdijfilet",
+      "ook": [
+        "kippendij",
+        "kippendijen",
+        "kippendijfilet"
+      ],
+      "eenheid": "g",
+      "omreken": {
+        "kg": 1000
+      },
+      "ah_naam": "AH Scharrel kipdijfilet",
+      "productnummer": 626382,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kippenbout",
+      "ook": [
+        "kippenbouten"
+      ],
+      "eenheid": "stuk",
+      "ah_naam": "AH Scharrel kippenbouten",
+      "productnummer": 531855,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "taugé",
+      "ook": [
+        "tauge"
+      ],
+      "ah_naam": "AH Taugé",
+      "productnummer": 41138,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "salie",
+      "ook": [
+        "verse salie",
+        "salieblaadjes"
+      ],
+      "ah_naam": "AH Salie",
+      "productnummer": null,
+      "verpakking": null,
+      "verpakking_naam": "bakje",
+      "prijs": 1.29,
+      "controleren": true
+    },
+    {
+      "ingredient": "risottorijst",
+      "ook": [
+        "risotto rijst",
+        "arboriorijst"
+      ],
+      "eenheid": "g",
+      "ah_naam": "AH Risotto rijst",
+      "productnummer": 124193,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "spaghetti",
+      "ook": [],
+      "eenheid": "g",
+      "ah_naam": "AH Biologisch Volkoren spaghetti",
+      "productnummer": 58169,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "macaroni",
+      "ook": [],
+      "eenheid": "g",
+      "ah_naam": "AH Biologisch Macaroni volkoren",
+      "productnummer": 543606,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "chinese kool",
+      "ook": [],
+      "eenheid": "stuk",
+      "ah_naam": "AH Chinese kool",
+      "productnummer": 41186,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": 1.85,
+      "controleren": true
+    },
+    {
+      "ingredient": "pangasiusfilet",
+      "ook": [
+        "pangasius"
+      ],
+      "ah_naam": "AH Pangasiusfilet",
+      "productnummer": null,
+      "verpakking": null,
+      "verpakking_naam": "pak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "aubergine",
+      "ook": [
+        "aubergines"
+      ],
+      "ah_naam": "AH Aubergine",
+      "productnummer": 4180,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "stuk"
+    },
+    {
+      "ingredient": "sperziebonen",
+      "ook": [
+        "sperzieboontjes",
+        "haricots verts"
+      ],
+      "ah_naam": "AH Sperziebonen",
+      "productnummer": 409995,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    },
+    {
+      "ingredient": "witlof",
+      "ook": [
+        "witlofstronk",
+        "witlofstronken"
+      ],
+      "ah_naam": "AH Witlof",
+      "productnummer": 238834,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "stuk"
+    },
+    {
+      "ingredient": "rode ui",
+      "ook": [
+        "rode uien"
+      ],
+      "ah_naam": "AH Rode uien",
+      "productnummer": 439146,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "stuk"
+    },
+    {
+      "ingredient": "cherrytomaatjes",
+      "ook": [
+        "cherrytomaten",
+        "cherrytomaat",
+        "snoeptomaatjes"
+      ],
+      "ah_naam": "AH Cherrytomaten",
+      "productnummer": 4137,
+      "verpakking": null,
+      "verpakking_naam": "bakje",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    },
+    {
+      "ingredient": "basilicum",
+      "ook": [
+        "verse basilicum"
+      ],
+      "ah_naam": "AH Basilicum",
+      "productnummer": 611642,
+      "verpakking": null,
+      "verpakking_naam": "bakje",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kikkererwten",
+      "ook": [],
+      "ah_naam": "AH Terra Kikkererwten",
+      "productnummer": 167873,
+      "verpakking": null,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "crème fraîche",
+      "ook": [
+        "creme fraiche",
+        "crème fraiche"
+      ],
+      "ah_naam": "De Zaanse Hoeve Creme fraiche",
+      "productnummer": 195849,
+      "verpakking": null,
+      "verpakking_naam": "beker",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    },
+    {
+      "ingredient": "venkel",
+      "ook": [
+        "venkelknol"
+      ],
+      "ah_naam": "AH Venkel",
+      "productnummer": 226181,
+      "verpakking": 1,
+      "verpakking_naam": "stuk",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "stuk"
+    },
+    {
+      "ingredient": "mozzarella",
+      "ook": [
+        "buffelmozzarella"
+      ],
+      "ah_naam": "AH Mozzarella",
+      "productnummer": 506235,
+      "verpakking": null,
+      "verpakking_naam": "bol",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "snijbonen",
+      "ook": [],
+      "ah_naam": "AH Snijbonen",
+      "productnummer": 127259,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    },
+    {
+      "ingredient": "doperwten",
+      "ook": [
+        "erwten",
+        "tuinerwten"
+      ],
+      "ah_naam": "AH Biologisch Tuinerwten",
+      "productnummer": 409994,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    },
+    {
+      "ingredient": "maïs",
+      "ook": [
+        "mais",
+        "maiskorrels",
+        "maïskorrels"
+      ],
+      "ah_naam": "AH Maiskorrels fris en knapperig",
+      "productnummer": 800,
+      "verpakking": null,
+      "verpakking_naam": "blik",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "tamarindepasta",
+      "ook": [
+        "tamarinde"
+      ],
+      "ah_naam": "Kokki Djawa Tamarinde pasta",
+      "productnummer": 388362,
+      "verpakking": null,
+      "verpakking_naam": "pot",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "rucola",
+      "ook": [],
+      "ah_naam": "AH Rucola",
+      "productnummer": 111767,
+      "verpakking": null,
+      "verpakking_naam": "zak",
+      "prijs": null,
+      "controleren": true
+    },
+    {
+      "ingredient": "kastanjechampignons",
+      "ook": [],
+      "ah_naam": "AH Kastanjechampignons",
+      "productnummer": 394814,
+      "verpakking": null,
+      "verpakking_naam": "bakje",
+      "prijs": null,
+      "controleren": true,
+      "eenheid": "g"
+    }
   ]
 }
