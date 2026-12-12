@@ -2,6 +2,16 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.9.2] – 2026-12-12
+
+Alleen receptgegevens.
+
+### Gewijzigd
+- *Kippenbout met aardappelpartjes en sla*: aangepast naar Inges controle. Geen paprikapoeder meer; kipkruiden van Pit&Pit. Het recept staat nu als compleet in plaats van concept.
+
+### Verwijderd
+- *Pasta bloemkool gorgonzola*: het recept was niet terug te vinden en stond alleen als naam in de database (besluit van Bas).
+
 ## [0.9.1] – 2026-12-12
 
 Werk uit november (PR 5) bijgewerkt naar de huidige app.
