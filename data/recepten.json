@@ -1,6 +1,6 @@
 {
   "schema_versie": 2,
-  "bijgewerkt": "2026-12-09",
+  "bijgewerkt": "2026-12-12",
   "codelijsten": {
     "dieet": {
       "Ve": "vegetarisch",
@@ -1106,28 +1106,6 @@
       "porties": null,
       "bereidingstijd_min": 40,
       "bereidingstijd_max": 40,
-      "ingredienten": [],
-      "stappen": [],
-      "varianten": [],
-      "status": "alleen_naam",
-      "afgeleid": [
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
-      ],
-      "open_vragen": [],
-      "te_controleren": false
-    },
-    {
-      "id": "pasta-bloemkool-gorgonzola",
-      "naam": "Pasta bloemkool gorgonzola",
-      "soort": "hoofdgerecht",
-      "dieet": [
-        "vegetarisch"
-      ],
-      "basis": "pasta",
-      "bron": "handgeschreven lijst 1",
-      "porties": null,
-      "bereidingstijd_min": 30,
-      "bereidingstijd_max": 30,
       "ingredienten": [],
       "stappen": [],
       "varianten": [],
@@ -5652,7 +5630,7 @@
         "vlees"
       ],
       "basis": "aardappel",
-      "bron": "vaste vrijdag (wens van Inge, oktober 2026); hoeveelheden aangenomen, graag controleren",
+      "bron": "vaste vrijdag (wens van Inge, oktober 2026); gecontroleerd door Inge (1 november 2026)",
       "porties": 5,
       "bereidingstijd_min": 60,
       "bereidingstijd_max": 60,
@@ -5712,20 +5690,11 @@
           "voorraadkast": true
         },
         {
-          "naam": "paprikapoeder",
-          "hoeveelheid": 2,
-          "hoeveelheid_max": null,
-          "eenheid": "tl",
-          "toelichting": null,
-          "groep": "kruiden",
-          "voorraadkast": true
-        },
-        {
           "naam": "kipkruiden",
           "hoeveelheid": 2,
           "hoeveelheid_max": null,
           "eenheid": "tl",
-          "toelichting": null,
+          "toelichting": "van Pit&Pit",
           "groep": "kruiden",
           "voorraadkast": true
         },
@@ -5751,19 +5720,15 @@
       "stappen": [
         "Verwarm de oven voor op 200 °C (hetelucht 180 °C).",
         "Wrijf de kippenbouten in met 2 el olijfolie, kipkruiden, peper en zout. Leg ze in een ovenschaal en zet ze 50–60 minuten in de oven, tot het vocht helder is als je erin prikt.",
-        "Was de aardappelen en snijd ze in partjes (schillen hoeft niet). Hussel ze met 2 el olijfolie, paprikapoeder en zout en verdeel ze over een bakplaat met bakpapier.",
+        "Was de aardappelen en snijd ze in partjes (schillen hoeft niet). Hussel ze met 2 el olijfolie en zout en verdeel ze over een bakplaat met bakpapier.",
         "Zet de aardappelpartjes na 15 minuten ook in de oven en bak ze 40–45 minuten mee. Keer ze halverwege.",
         "Maak de sla: snijd komkommer en halveer de tomaatjes, meng met de sla. Dressing pas aan tafel erbij."
       ],
       "varianten": [],
-      "status": "concept",
-      "afgeleid": [
-        "hoeveelheden voor 5 personen aangenomen"
-      ],
-      "open_vragen": [
-        "Kloppen de hoeveelheden en welke dressing gebruiken jullie?"
-      ],
-      "te_controleren": true
+      "status": "compleet",
+      "afgeleid": [],
+      "open_vragen": [],
+      "te_controleren": false
     },
     {
       "id": "kikkererwtensalade-met-feta",
