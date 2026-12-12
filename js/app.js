@@ -490,27 +490,33 @@ function planSheet(id) {
 const EENHEDEN = ['', 'stuk', 'teen', 'blik', 'pot', 'pak', 'zak', 'flesje', 'bos', 'g', 'kg', 'ml', 'l', 'tl', 'el', 'snuf'];
 
 // ================= BOODSCHAPPEN =================
-const bsTab = { tab: 'kopen' };
+const bsTab = { tab: 'kopen', alleenLetOp: false };
 function schermBoodschappen() {
   const ma = huidigeWeek();
   const w = L.week(D(), ma);
   const lijst = L.boodschappen(D(), ma);
   const aantalRecepten = Object.values(w.dagen).filter(d => d.recept).length;
-  const regels = bsTab.tab === 'kopen' ? lijst.teKopen : lijst.opVoorraad;
+  let regels = bsTab.tab === 'kopen' ? lijst.teKopen : lijst.opVoorraad;
+  if (bsTab.tab === 'kopen' && bsTab.alleenLetOp) regels = [...lijst.letOp, ...regels.filter(r => !r.letOp?.length && !r.ah?.productnummer && !r.ah?.ah_naam)];
   let groep = '';
   const rijen = regels.map(r => {
     const kop = r.afdeling !== groep ? `<li class="sectie" style="border:0">${esc(r.afdeling)}</li>` : '';
     groep = r.afdeling;
-    let sub = r.recepten.join(', ');
+    // Per recept hoeveel (sinds v0.10), zodat je ziet waar een groot totaal vandaan komt.
+    let sub = r.perRecept?.length > 1 ? r.perRecept.map(x => `${x.recept} ${x.tekst}`).join(' · ') : r.recepten.join(', ');
+    const totaalTekst = r.perRecept?.length > 1 && r.nodig ? `Totaal ${L.getal(r.nodig)} ${L.eenheidTekst(r.eenheid, r.nodig) || (r.eenheid === 'stuk' ? 'stuks' : '')}`.trim() + ': ' : '';
     if (r.opVoorraad) sub = r.voorraadkast && !r.inVoorraad ? 'Uit de kast' : 'Op voorraad';
     else if (r.inVoorraad > 0 && r.nodig) sub = `${L.getal(r.inVoorraad)} van ${L.getal(r.nodig)} al in huis`;
     else if (r.restje > 0) sub = `Nodig ${L.getal(r.nodig)} ${r.eenheid || ''} · ${L.getal(r.restje)} blijft over`;
     else if (r.onbekend && !r.nodig) sub += ' · hoeveelheid onbekend';
+    else sub = totaalTekst + sub;
+    const product = !r.opVoorraad && r.ah?.ah_naam ? `<span class="klein">${esc(r.ah.ah_naam)}</span>` : '';
+    const letOp = (r.letOp || []).map(t => `<span class="klein letop">${esc(t)}</span>`).join('');
     const aanb = L.aanbiedingWoorden(D()).some(a => r.naam.toLowerCase().includes(a)) ? '<span class="label oranje">Aanbieding</span>' : '';
     return `${kop}<li><div class="rij" style="cursor:default">
       <button class="check ${r.opVoorraad ? 'aan' : ''}" data-check="${esc(r.key)}" aria-label="Op voorraad">${r.opVoorraad ? ICON.vink : ''}</button>
-      <span class="hoofd"><span class="naam ${r.opVoorraad ? 'doorgestreept' : ''}">${esc(r.naam.replace(/^./, c => c.toUpperCase()))}</span><span class="klein">${esc(sub)}</span></span>
-      ${aanb}
+      <span class="hoofd"><span class="naam ${r.opVoorraad ? 'doorgestreept' : ''}">${esc(r.naam.replace(/^./, c => c.toUpperCase()))}</span><span class="klein">${esc(sub)}</span>${product}${letOp}</span>
+      ${r.letOp?.length ? '<span class="label oranje">Let op</span>' : aanb}
       ${r.opVoorraad ? '' : `<span class="teller">
         <button data-min="${esc(r.key)}" aria-label="Minder">${r.aantal <= 1 ? ICON.prullenbak : ICON.min}</button>
         <span class="aantal">${r.aantal} ${esc(L.eenheidTekst(r.koopEenheid, r.aantal) || 'st')}</span>
@@ -527,6 +533,7 @@ function schermBoodschappen() {
         <button data-bt="voorraad" class="${bsTab.tab === 'voorraad' ? 'aan' : ''}">Op voorraad · ${lijst.opVoorraad.length}</button>
       </div>
       <p class="hint">${bsTab.tab === 'kopen' ? 'Vink aan wat je al in huis hebt. De rest gaat naar Albert Heijn.' : 'Dit hoef je niet te kopen. Vink uit als het toch op is.'}</p>
+      ${bsTab.tab === 'kopen' && lijst.teKopen.length ? `<p class="hint"><button class="knop klein" id="letop">${bsTab.alleenLetOp ? 'Toon alles' : `Snelle controle · ${lijst.letOp.length} let op · ${lijst.zonderProduct} zonder vast product`}</button></p>` : ''}
       ${aantalRecepten ? '' : `<p class="leeg-staat">Nog geen recepten gepland voor deze week.<br><a href="#/week?week=${ma}">Naar het weekmenu</a></p>`}
       <ul class="lijst">${rijen}</ul>
       ${totaal}
@@ -539,6 +546,7 @@ function schermBoodschappen() {
       const adj = key => (w.aanpassingen[key] ||= {});
       const regel = key => lijst.regels.find(r => r.key === key);
       on('[data-bt]', 'click', (e, el) => { bsTab.tab = el.dataset.bt; render(); });
+      on('#letop', 'click', () => { bsTab.alleenLetOp = !bsTab.alleenLetOp; render(); });
       on('[data-check]', 'click', (e, el) => { const r = regel(el.dataset.check); adj(r.key).opVoorraad = !r.opVoorraad; opslaan(); render(); });
       on('[data-plus]', 'click', (e, el) => {
         const r = regel(el.dataset.plus);
@@ -848,7 +856,7 @@ window.addEventListener('online', kijkVoorNieuws);
 setInterval(kijkVoorNieuws, 60000);
 
 const vanInloglink = /access_token=/.test(location.hash);
-laad().then(() => {
+Promise.all([laad(), L.laadProducten()]).then(() => {
   if (/^#(access_token|error)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/week');
   if (vanInloglink || sync.status !== 'uitgelogd') sessionStorage.removeItem('inlogVerstuurd');
   if (vanInloglink) toast(sync.status === 'gedeeld' ? 'Ingelogd. De planning wordt nu gedeeld.' : syncTekst());
