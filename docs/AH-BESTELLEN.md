@@ -21,7 +21,7 @@ Zoeken:
 1x Spinazie (zak 400 g)
 ```
 
-## Vaste productkeuze (v0.9)
+## Vaste productkeuze (v0.10)
 
 `data/producten.json` legt per ingrediënt vast welk AH-product we kopen (uit de facturen), met andere namen, omrekening tussen eenheden en tips. In de weeklijst komen die producten onder **Vast:** met hun exacte AH-naam. Zonder bekende verpakking staat er `(320 g nodig)` in plaats van een aantal pakken.
 

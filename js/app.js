@@ -161,7 +161,7 @@ function schermWeek() {
 
 function aanbiedingSheet() {
   sheet(`<h2>Aanbiedingen deze week</h2>
-    <p class="hint">Wat is er bij Albert Heijn in de aanbieding (groente, vlees, vis, biologisch …)? Scheid met komma's. Het voorstel kiest dan liever recepten met deze producten. Seizoensgroente telt vanzelf mee.</p>
+    <p class="hint">Wat is er bij Albert Heijn in de aanbieding (groente, vlees, vis, biologisch …)? Scheid met komma's. Het voorstel kiest dan liever recepten met deze producten. Seizoensgroente telt vanzelf mee. Verse pasta wordt alleen gepland als je die met 1+1 invult, bijvoorbeeld <i>verse pasta 1+1</i>.</p>
     <label class="veld"><input id="aanbInvoer" value="${esc(D().instellingen.aanbiedingen)}" placeholder="prei, kipfilet, zalm"></label>
     <button class="knop zwart breed" id="ok">Bewaren</button>`, (s, sluit) => {
     on('#ok', 'click', () => { D().instellingen.aanbiedingen = s.querySelector('#aanbInvoer').value; opslaan(); sluit(); }, s);
@@ -502,7 +502,7 @@ function schermBoodschappen() {
   const rijen = regels.map(r => {
     const kop = r.afdeling !== groep ? `<li class="sectie" style="border:0">${esc(r.afdeling)}</li>` : '';
     groep = r.afdeling;
-    // Per recept hoeveel (sinds v0.9), zodat je ziet waar een groot totaal vandaan komt.
+    // Per recept hoeveel (sinds v0.10), zodat je ziet waar een groot totaal vandaan komt.
     let sub = r.perRecept?.length > 1 ? r.perRecept.map(x => `${x.recept} ${x.tekst}`).join(' · ') : r.recepten.join(', ');
     const totaalTekst = r.perRecept?.length > 1 && r.nodig ? `Totaal ${L.getal(r.nodig)} ${L.eenheidTekst(r.eenheid, r.nodig) || (r.eenheid === 'stuk' ? 'stuks' : '')}`.trim() + ': ' : '';
     if (r.opVoorraad) sub = r.voorraadkast && !r.inVoorraad ? 'Uit de kast' : 'Op voorraad';

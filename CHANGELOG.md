@@ -2,7 +2,7 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
-## [0.9.0] – 2026-12-12
+## [0.10.0] – 2026-12-12
 
 Boodschappenlijst beter te controleren voordat hij naar AH gaat (bevindingen Bas en Inge na een paar testweken).
 
@@ -15,6 +15,27 @@ Boodschappenlijst beter te controleren voordat hij naar AH gaat (bevindingen Bas
 
 ### Gewijzigd
 - Ingrediënten die alleen in enkel-/meervoud of een bijvoeglijk woord verschillen (ui/uien, verse gember/gember, courgette/courgettes) staan nu op één regel. Aanvinkingen en voorraad onder de oude naam blijven gelden.
+
+## [0.9.2] – 2026-12-12
+
+Alleen receptgegevens.
+
+### Gewijzigd
+- *Kippenbout met aardappelpartjes en sla*: aangepast naar Inges controle. Geen paprikapoeder meer; kipkruiden van Pit&Pit. Het recept staat nu als compleet in plaats van concept.
+
+### Verwijderd
+- *Pasta bloemkool gorgonzola*: het recept was niet terug te vinden en stond alleen als naam in de database (besluit van Bas).
+
+## [0.9.1] – 2026-12-12
+
+Werk uit november (PR 5) bijgewerkt naar de huidige app.
+
+### Toegevoegd
+- Recepten *Zelfgemaakte pizza*, *Vegetarische roti met aardappel en snijbonen* en *Massaman curry met kikkererwten, pompoen en rijst*.
+- Regel: verse pasta (ravioli, tortellini, verse gnocchi …) wordt alleen voorgesteld als die bij AH 1+1 gratis is. Vul bij de aanbiedingen bijvoorbeeld *verse pasta 1+1* in.
+
+### Vervallen
+- De losse biologisch-lijst uit november (knoflook, diepvries spinazie, diepvries sperziebonen …) is niet overgenomen: de biologisch-regel uit v0.8 (docs/AH-BESTELLEN.md) geldt.
 
 ## [0.8.2] – 2026-12-09
 

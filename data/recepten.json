@@ -1,6 +1,6 @@
 {
   "schema_versie": 2,
-  "bijgewerkt": "2026-12-09",
+  "bijgewerkt": "2026-12-12",
   "codelijsten": {
     "dieet": {
       "Ve": "vegetarisch",
@@ -1106,28 +1106,6 @@
       "porties": null,
       "bereidingstijd_min": 40,
       "bereidingstijd_max": 40,
-      "ingredienten": [],
-      "stappen": [],
-      "varianten": [],
-      "status": "alleen_naam",
-      "afgeleid": [
-        "bereidingstijd geschat door Claude (2026-12-09) voor het weekvoorstel; graag controleren"
-      ],
-      "open_vragen": [],
-      "te_controleren": false
-    },
-    {
-      "id": "pasta-bloemkool-gorgonzola",
-      "naam": "Pasta bloemkool gorgonzola",
-      "soort": "hoofdgerecht",
-      "dieet": [
-        "vegetarisch"
-      ],
-      "basis": "pasta",
-      "bron": "handgeschreven lijst 1",
-      "porties": null,
-      "bereidingstijd_min": 30,
-      "bereidingstijd_max": 30,
       "ingredienten": [],
       "stappen": [],
       "varianten": [],
@@ -5205,7 +5183,8 @@
       "status": "concept",
       "afgeleid": [
         "toegevoegd uit Notion (28-10-2026)",
-        "vegetarisch aangenomen: de vulling van de ravioli staat er niet bij"
+        "vegetarisch aangenomen: de vulling van de ravioli staat er niet bij",
+        "alleen inplannen als verse pasta bij AH 1+1 gratis is (regel van Bas, 10-11-2026)"
       ],
       "open_vragen": [
         "Welke ravioli koop je (vulling)? Dan weet ik ook of het vegetarisch is."
@@ -5652,7 +5631,7 @@
         "vlees"
       ],
       "basis": "aardappel",
-      "bron": "vaste vrijdag (wens van Inge, oktober 2026); hoeveelheden aangenomen, graag controleren",
+      "bron": "vaste vrijdag (wens van Inge, oktober 2026); gecontroleerd door Inge (1 november 2026)",
       "porties": 5,
       "bereidingstijd_min": 60,
       "bereidingstijd_max": 60,
@@ -5712,20 +5691,11 @@
           "voorraadkast": true
         },
         {
-          "naam": "paprikapoeder",
-          "hoeveelheid": 2,
-          "hoeveelheid_max": null,
-          "eenheid": "tl",
-          "toelichting": null,
-          "groep": "kruiden",
-          "voorraadkast": true
-        },
-        {
           "naam": "kipkruiden",
           "hoeveelheid": 2,
           "hoeveelheid_max": null,
           "eenheid": "tl",
-          "toelichting": null,
+          "toelichting": "van Pit&Pit",
           "groep": "kruiden",
           "voorraadkast": true
         },
@@ -5751,19 +5721,15 @@
       "stappen": [
         "Verwarm de oven voor op 200 °C (hetelucht 180 °C).",
         "Wrijf de kippenbouten in met 2 el olijfolie, kipkruiden, peper en zout. Leg ze in een ovenschaal en zet ze 50–60 minuten in de oven, tot het vocht helder is als je erin prikt.",
-        "Was de aardappelen en snijd ze in partjes (schillen hoeft niet). Hussel ze met 2 el olijfolie, paprikapoeder en zout en verdeel ze over een bakplaat met bakpapier.",
+        "Was de aardappelen en snijd ze in partjes (schillen hoeft niet). Hussel ze met 2 el olijfolie en zout en verdeel ze over een bakplaat met bakpapier.",
         "Zet de aardappelpartjes na 15 minuten ook in de oven en bak ze 40–45 minuten mee. Keer ze halverwege.",
         "Maak de sla: snijd komkommer en halveer de tomaatjes, meng met de sla. Dressing pas aan tafel erbij."
       ],
       "varianten": [],
-      "status": "concept",
-      "afgeleid": [
-        "hoeveelheden voor 5 personen aangenomen"
-      ],
-      "open_vragen": [
-        "Kloppen de hoeveelheden en welke dressing gebruiken jullie?"
-      ],
-      "te_controleren": true
+      "status": "compleet",
+      "afgeleid": [],
+      "open_vragen": [],
+      "te_controleren": false
     },
     {
       "id": "kikkererwtensalade-met-feta",
@@ -11632,6 +11598,490 @@
       "te_controleren": false,
       "nieuw": true,
       "snel": true
+    },
+    {
+      "id": "zelfgemaakte-pizza",
+      "naam": "Zelfgemaakte pizza",
+      "soort": "hoofdgerecht",
+      "dieet": [
+        "vlees"
+      ],
+      "basis": "brood",
+      "bron": "eigen recept (doorgegeven door Bas, 10-11-2026)",
+      "porties": 5,
+      "bereidingstijd_min": null,
+      "bereidingstijd_max": null,
+      "ingredienten": [
+        {
+          "naam": "pizzadeeg",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "zelfgemaakt van wat in huis is (bloem, gist, water, olijfolie, zout)",
+          "groep": "hoofd",
+          "voorraadkast": true
+        },
+        {
+          "naam": "tomatenblokjes",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "blik",
+          "toelichting": "voor de saus",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi395307",
+            "verpakking": 1,
+            "verpakking_naam": "blik",
+            "prijs": 0.69
+          }
+        },
+        {
+          "naam": "salami",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pak",
+          "toelichting": "Stegeman",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi374021",
+            "verpakking": 1,
+            "verpakking_naam": "pak",
+            "prijs": 4.29
+          }
+        },
+        {
+          "naam": "rode paprika",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi4117",
+            "verpakking": 1,
+            "verpakking_naam": "stuk",
+            "prijs": 1.29
+          }
+        },
+        {
+          "naam": "ananasschijven",
+          "hoeveelheid": 0.5,
+          "hoeveelheid_max": null,
+          "eenheid": "blik",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi857",
+            "verpakking": 1,
+            "verpakking_naam": "blik",
+            "prijs": 1.29
+          }
+        },
+        {
+          "naam": "gekookte achterham",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pak",
+          "toelichting": "plakjes",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi543345",
+            "verpakking": 1,
+            "verpakking_naam": "pak",
+            "prijs": 1.62
+          }
+        },
+        {
+          "naam": "truffeltapenade",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pot",
+          "toelichting": "de duurste met het hoogste percentage truffel; nu Urbani (8% zomertruffel)",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi461973",
+            "verpakking": 1,
+            "verpakking_naam": "pot",
+            "prijs": 5.99
+          }
+        },
+        {
+          "naam": "parmaham",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pak",
+          "toelichting": "of andere gedroogde ham",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi454461",
+            "verpakking": 1,
+            "verpakking_naam": "pak",
+            "prijs": 3.79
+          }
+        },
+        {
+          "naam": "rucola",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "pak",
+          "toelichting": "klein zakje",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi111767",
+            "verpakking": 1,
+            "verpakking_naam": "zak",
+            "prijs": 1.09
+          }
+        },
+        {
+          "naam": "pizzakruiden",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": "eigen kruiden",
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Maak het pizzadeeg en laat het rijzen.",
+        "Maak de saus van de tomatenblokjes en eigen kruiden.",
+        "Rol het deeg uit, besmeer met saus en beleg met salami, paprika, ananas, achterham en truffeltapenade naar keuze.",
+        "Bak de pizza in een hete oven gaar en knapperig.",
+        "Leg na het bakken de parmaham en rucola erop."
+      ],
+      "varianten": [],
+      "status": "concept",
+      "afgeleid": [
+        "toegevoegd uit de chat (10-11-2026)",
+        "bereidingsstappen, porties (5) en 'pizzakruiden' zijn aangenomen; de ingrediënten en hoeveelheden zijn zoals doorgegeven"
+      ],
+      "open_vragen": [
+        "Hoe lang duurt het van deeg maken tot eten, en hoe heet en hoe lang bak je de pizza?",
+        "Welke kruiden en hoeveel deeg (bloem) gebruik je voor dit aantal pizza's?"
+      ],
+      "te_controleren": true
+    },
+    {
+      "id": "vegetarische-roti-met-aardappel-en-snijbonen",
+      "naam": "Vegetarische roti met aardappel en snijbonen",
+      "soort": "hoofdgerecht",
+      "dieet": [
+        "vegetarisch"
+      ],
+      "basis": "brood",
+      "bron": "Allerhande: Vegetarische 'roti' met aardappel en sperziebonen (R-R1193648)",
+      "bronurl": "https://www.ah.nl/allerhande/recept/R-R1193648/vegetarische-roti-met-aardappel-en-sperziebonen",
+      "porties": 4,
+      "bereidingstijd_min": 30,
+      "bereidingstijd_max": 30,
+      "ingredienten": [
+        {
+          "naam": "vastkokende krieltjes",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "stoomkrieltjes",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi215683",
+            "verpakking": 1000,
+            "verpakking_naam": "zak",
+            "prijs": 2.39
+          }
+        },
+        {
+          "naam": "vegetarische kipstukjes",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "in plaats van de rulstukjes uit het originele recept; AH Terra plantaardige kipstukjes",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi580545",
+            "verpakking": 300,
+            "verpakking_naam": "pak",
+            "prijs": 3.45
+          }
+        },
+        {
+          "naam": "tomatenpuree",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": true
+        },
+        {
+          "naam": "masalakruiden",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": "zakje",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi626675",
+            "verpakking": 10,
+            "verpakking_naam": "zakje",
+            "prijs": 1.39
+          }
+        },
+        {
+          "naam": "water",
+          "hoeveelheid": 300,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": true
+        },
+        {
+          "naam": "scharreleieren",
+          "hoeveelheid": 4,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "middelgroot",
+          "groep": "hoofd",
+          "voorraadkast": true
+        },
+        {
+          "naam": "snijbonen",
+          "hoeveelheid": 800,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "verse snijbonen niet altijd bij AH; dan sperziebonen",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "rotivellen",
+          "hoeveelheid": 4,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "kant-en-klaar",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi450154",
+            "verpakking": 3,
+            "verpakking_naam": "pak",
+            "prijs": 3.49
+          }
+        },
+        {
+          "naam": "arachideolie",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Snijd de krieltjes in kwarten. Verhit de helft van de olie in een koekenpan en bak de kipstukjes 3 minuten op hoog vuur. Haal ze uit de pan.",
+        "Verhit de rest van de olie in dezelfde pan. Fruit de tomatenpuree en masalakruiden 2 minuten op middelhoog vuur. Voeg de aardappelen en het water toe, breng aan de kook en stoof 20 minuten met deksel op laag vuur. Voeg de laatste 2 minuten de kipstukjes toe. Breng op smaak met peper en zout.",
+        "Kook ondertussen de eieren 6 minuten, laat schrikken onder koud water, pel en halveer ze. Snijd de bonen in dunne repen en kook ze 5 minuten beetgaar.",
+        "Verwarm de rotivellen volgens de verpakking. Verdeel aardappel, kipstukjes, snijbonen en ei over de rotivellen en serveer."
+      ],
+      "varianten": [
+        "origineel recept: 400 g vegetarische rulstukjes in plaats van kipstukjes"
+      ],
+      "status": "compleet",
+      "afgeleid": [
+        "toegevoegd uit Allerhande (10-11-2026), stappen in eigen woorden",
+        "vegetarische kipstukjes in plaats van rulstukjes, op verzoek van Bas"
+      ],
+      "open_vragen": [],
+      "te_controleren": false
+    },
+    {
+      "id": "massaman-curry-met-kikkererwten-pompoen-en-rijst",
+      "naam": "Massaman curry met kikkererwten, pompoen en rijst",
+      "soort": "hoofdgerecht",
+      "dieet": [
+        "vegetarisch"
+      ],
+      "basis": "rijst",
+      "bron": "Picnic: Massaman curry met kip en rijst (recept per mail, 16-10-2026)",
+      "porties": 4,
+      "bereidingstijd_min": 15,
+      "bereidingstijd_max": 20,
+      "ingredienten": [
+        {
+          "naam": "kikkererwten",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "in plaats van 350 g kipfiletblokjes; AH Terra Biologisch in glazen pot, uitgelekt",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi168813",
+            "verpakking": 330,
+            "verpakking_naam": "pot",
+            "prijs": 1.16
+          }
+        },
+        {
+          "naam": "pompoen",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "in blokjes, in plaats van zoete aardappelblokjes",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "massaman-currypasta",
+          "hoeveelheid": 70,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi450179",
+            "verpakking": 70,
+            "verpakking_naam": "potje",
+            "prijs": 1.99
+          }
+        },
+        {
+          "naam": "kokosmelk",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "ml",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi553395",
+            "verpakking": 500,
+            "verpakking_naam": "pak",
+            "prijs": 2.75
+          }
+        },
+        {
+          "naam": "spinazie",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi769",
+            "verpakking": 450,
+            "verpakking_naam": "zak",
+            "prijs": 0.85
+          }
+        },
+        {
+          "naam": "kant-en-klare rijst",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": "pandanrijst",
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi613348",
+            "verpakking": 250,
+            "verpakking_naam": "bakje",
+            "prijs": 1.49
+          }
+        },
+        {
+          "naam": "koriander",
+          "hoeveelheid": 15,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi238968",
+            "verpakking": 15,
+            "verpakking_naam": "bosje",
+            "prijs": 1.29
+          }
+        },
+        {
+          "naam": "limoen",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false,
+          "ah": {
+            "productnummer": "wi231211",
+            "verpakking": 1,
+            "verpakking_naam": "stuk",
+            "prijs": 0.69
+          }
+        },
+        {
+          "naam": "zonnebloemolie",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "zout en zwarte peper",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Kook de pompoenblokjes in een laagje water met zout gaar (net onder water). Giet af.",
+        "Verhit ondertussen de olie in een ruime hapjespan en bak de uitgelekte kikkererwten 2 tot 3 minuten op hoog vuur.",
+        "Zet het vuur lager, roer de currypasta en de kokosmelk erdoor en leg de spinazie erbovenop.",
+        "Laat 3 minuten met de deksel op de pan koken op middelhoog vuur tot de spinazie geslonken is.",
+        "Verwarm de rijst volgens de verpakking in de magnetron.",
+        "Snijd de koriander grof en de limoen in partjes.",
+        "Roer de pompoen door de curry en breng op smaak met peper en zout.",
+        "Verdeel rijst en curry over diepe borden en garneer met koriander en een partje limoen. Lekker met naan."
+      ],
+      "varianten": [
+        "origineel van Picnic: 350 g kipfiletblokjes en 400 g zoete aardappelblokjes"
+      ],
+      "status": "compleet",
+      "afgeleid": [
+        "toegevoegd uit de Picnic-mail (10-11-2026), stappen in eigen woorden",
+        "kikkererwten in plaats van kip en pompoen in plaats van zoete aardappel, op verzoek van Bas; hoeveelheid kikkererwten en kooktijd pompoen aangenomen"
+      ],
+      "open_vragen": [],
+      "te_controleren": false
     }
   ]
 }
