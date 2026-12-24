@@ -2,6 +2,11 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.9.3] – 2026-12-24
+
+### Toegevoegd
+- GitHub-workflow *Supabase wakker houden*: roept om de 3 dagen de database aan, zodat het gratis Supabase-project niet meer pauzeert na 7 dagen zonder gebruik. Ook met de hand te starten (Actions → Run workflow). Uitleg in docs/SUPABASE.md.
+
 ## [0.9.2] – 2026-12-12
 
 Alleen receptgegevens.
