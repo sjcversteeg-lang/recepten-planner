@@ -30,7 +30,7 @@ dezelfde planning, boodschappen en voorraad. Instellen en uitleg: [docs/SUPABASE
 
 ## Documentatie
 
-- [docs/SUPABASE.md](docs/SUPABASE.md) – gedeelde opslag: instellen, inloggen, iemand toevoegen, hervatten na pauze
+- [docs/SUPABASE.md](docs/SUPABASE.md) – gedeelde opslag: instellen, inloggen, iemand toevoegen, hervatten na pauze, automatisch wakker houden
 - [docs/GITHUB-PAGES.md](docs/GITHUB-PAGES.md) – stap voor stap: de app online zetten en een nieuwe versie uitrollen
 - [docs/TESTRONDE.md](docs/TESTRONDE.md) – wat we in de eerste testweek uitproberen
 - [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md) – hoe de app in elkaar zit, datamodel, regels van het voorstel

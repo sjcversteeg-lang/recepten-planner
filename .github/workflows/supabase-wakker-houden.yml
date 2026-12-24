@@ -1,0 +1,50 @@
+# Houdt het gratis Supabase-project wakker: dat pauzeert na 7 dagen zonder gebruik.
+# Elke 3 dagen doet deze workflow één klein verzoek aan de database. Zie docs/SUPABASE.md.
+name: Supabase wakker houden
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *'   # om de 3 dagen, 06:17 UTC
+  workflow_dispatch: {}       # knop "Run workflow" om hem met de hand te starten
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Database aanroepen
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Dezelfde openbare waarden als de app gebruikt (js/config.js); geen geheimen nodig.
+          URL=$(grep -oE "SUPABASE_URL = '[^']+'" js/config.js | cut -d"'" -f2)
+          KEY=$(grep -oE "SUPABASE_KEY = '[^']+'" js/config.js | cut -d"'" -f2)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::error::Geen Supabase-URL of -key gevonden in js/config.js"; exit 1
+          fi
+
+          # Een select op de tabel planner. De anonieme gebruiker mag niets lezen (RLS en
+          # 'revoke ... from anon' in docs/supabase.sql), dus Postgres zelf antwoordt met
+          # 'permission denied' (code 42501) of een lege lijst. Beide betekenen: de database
+          # is echt aangeroepen. Er worden geen gegevens gelezen of gewijzigd.
+          for poging in 1 2 3; do
+            CODE=$(curl -sS -o antwoord.json -w '%{http_code}' --max-time 30 \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+              "$URL/rest/v1/planner?select=id&limit=1" || echo 000)
+            echo "Poging $poging: HTTP $CODE"
+            if [ "$CODE" = "200" ]; then
+              echo "Database antwoordde (lege of afgeschermde lijst). Project blijft wakker."; exit 0
+            fi
+            if { [ "$CODE" = "401" ] || [ "$CODE" = "403" ]; } && grep -q '42501' antwoord.json; then
+              echo "Database antwoordde: geen toegang voor anoniem, zoals bedoeld. Project blijft wakker."; exit 0
+            fi
+            cat antwoord.json 2>/dev/null || true; echo
+            sleep 20
+          done
+          echo "::error::Supabase gaf geen goed antwoord. Is het project al gepauzeerd? Zie docs/SUPABASE.md (Restore project)."
+          exit 1

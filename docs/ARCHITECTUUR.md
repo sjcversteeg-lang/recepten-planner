@@ -15,6 +15,7 @@ js/store.js           Opslag: laden, bewaren, back-up, delen. Enige plek die loc
 js/cloud.js           Gedeelde opslag in Supabase (inloggen, lezen, schrijven); alleen via store.js
 js/config.js          Supabase project-URL en publishable key (leeg = alleen dit apparaat)
 js/vendor/            Vaste kopie van de Supabase-bibliotheek
+.github/workflows/    Supabase wakker houden: om de 3 dagen een klein verzoek aan de database
 data/recepten.json    De receptendatabase (schema_versie 2), bron voor nieuwe recepten
 manifest.webmanifest  Zodat de app op het beginscherm van een telefoon kan
 ```

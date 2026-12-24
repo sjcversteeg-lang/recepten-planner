@@ -42,6 +42,22 @@ Supabase → **SQL Editor** → New query:
 - toevoegen: `insert into public.gezinsleden values ('naam@voorbeeld.nl');`
 - weghalen: `delete from public.gezinsleden where email = 'naam@voorbeeld.nl';`
 
+## Wakker houden (automatisch)
+
+Een gratis project pauzeert na 7 dagen zonder gebruik. Daarom draait in GitHub de workflow
+**Supabase wakker houden** (`.github/workflows/supabase-wakker-houden.yml`). Om de 3 dagen doet die één
+klein verzoek aan de database (een select op `planner` met de openbare key uit `js/config.js`).
+De database weigert dat netjes (anoniem mag niets lezen), maar telt het wel als gebruik. Er worden geen
+gegevens gelezen of gewijzigd, en er zijn geen geheimen voor nodig.
+
+- **Controleren of hij werkt:** GitHub → repository → tab **Actions** → *Supabase wakker houden*. Een groen vinkje is goed.
+- **Met de hand starten:** op diezelfde pagina **Run workflow** → **Run workflow**.
+- **Rood kruis:** het project is waarschijnlijk al gepauzeerd. Doe *Restore project* (hieronder) en start de workflow daarna met de hand.
+- **Let op:** GitHub zet geplande workflows uit als er 60 dagen niets in de repository is veranderd. Je krijgt dan
+  een e-mail van GitHub; klik daarin (of bij Actions → *Supabase wakker houden*) op **Enable workflow**.
+- Gaat de app weer elke paar dagen gebruikt worden, dan mag de workflow blijven staan; hij kost niets
+  (openbare repository, minder dan een minuut per keer).
+
 ## Als het project gepauzeerd is
 
 Een gratis project pauzeert na 7 dagen zonder gebruik (bijvoorbeeld na een vakantie). De app meldt dan
