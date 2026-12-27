@@ -1,6 +1,6 @@
 {
   "schema_versie": 2,
-  "bijgewerkt": "2026-12-12",
+  "bijgewerkt": "2026-12-27",
   "codelijsten": {
     "dieet": {
       "Ve": "vegetarisch",
@@ -12082,6 +12082,117 @@
       ],
       "open_vragen": [],
       "te_controleren": false
+    },
+    {
+      "id": "romige-pasta-met-groenten-en-pijnboompitten",
+      "naam": "Romige pasta met groenten en pijnboompitten",
+      "soort": "hoofdgerecht",
+      "dieet": [
+        "vlees"
+      ],
+      "basis": "pasta",
+      "bron": "Allerhande (AH): https://www.ah.nl/allerhande/recept/R-R1195874/romige-pasta-met-groenten-en-pijnboompitten (link van Bas, 2026-12-27)",
+      "porties": 4,
+      "bereidingstijd_min": 15,
+      "bereidingstijd_max": 15,
+      "ingredienten": [
+        {
+          "naam": "pijnboompitten",
+          "hoeveelheid": 30,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "broccoliroosjes",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "Italiaanse roerbakgroente met paddenstoelen",
+          "hoeveelheid": 400,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "verse cappelletti prosciutto crudo",
+          "hoeveelheid": 500,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "citroen",
+          "hoeveelheid": 1,
+          "hoeveelheid_max": null,
+          "eenheid": "stuk",
+          "toelichting": "helft uitgeperst, helft in partjes",
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "roomkaas knoflook & kruiden",
+          "hoeveelheid": 150,
+          "hoeveelheid_max": null,
+          "eenheid": "g",
+          "toelichting": null,
+          "groep": "hoofd",
+          "voorraadkast": false
+        },
+        {
+          "naam": "milde olijfolie",
+          "hoeveelheid": 2,
+          "hoeveelheid_max": null,
+          "eenheid": "el",
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        },
+        {
+          "naam": "peper en zout",
+          "hoeveelheid": null,
+          "hoeveelheid_max": null,
+          "eenheid": null,
+          "toelichting": null,
+          "groep": "kruiden",
+          "voorraadkast": true
+        }
+      ],
+      "stappen": [
+        "Rooster de pijnboompitten in een droge koekenpan in 2-3 minuten goudbruin. Laat afkoelen op een bord.",
+        "Snijd de broccoliroosjes kleiner. Verhit de olie in een wok of hapjespan en bak de broccoli 3 minuten op hoog vuur. Voeg de roerbakgroente toe en bak nog 5 minuten.",
+        "Kook intussen de pasta volgens de verpakking. Pers de helft van de citroen uit en snijd de andere helft in partjes.",
+        "Roer de roomkaas en het citroensap door de groenten, breng op smaak met peper en zout en verwarm nog 2 minuten op laag vuur.",
+        "Schep de pasta door de saus. Verdeel over de borden, bestrooi met de pijnboompitten en serveer met een partje citroen."
+      ],
+      "varianten": [
+        {
+          "naam": "met vegetarische verse pasta (bijv. ricotta-spinazie)",
+          "dieet": "vegetarisch"
+        }
+      ],
+      "status": "compleet",
+      "afgeleid": [
+        "Recept voor 4 personen (bron); de app rekent om naar het aantal personen.",
+        "Ingrediëntnamen en stappen in eigen woorden naar de AH-pagina (pagina via samenvatting gelezen); controleer de productnamen bij het bestellen.",
+        "Dieet vlees vanwege de cappelletti met prosciutto crudo; vegetarische variant met andere verse pasta toegevoegd.",
+        "Snel: 15 minuten, geschikt voor een voetbaldag."
+      ],
+      "open_vragen": [],
+      "te_controleren": false,
+      "nieuw": true,
+      "snel": true
     }
   ]
 }

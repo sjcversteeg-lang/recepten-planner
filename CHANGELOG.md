@@ -2,6 +2,13 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.9.4] – 2026-12-27
+
+Alleen receptgegevens.
+
+### Toegevoegd
+- *Romige pasta met groenten en pijnboompitten* (Allerhande, 15 min, snel). Daarmee 112 recepten.
+
 ## [0.9.3] – 2026-12-24
 
 ### Toegevoegd
