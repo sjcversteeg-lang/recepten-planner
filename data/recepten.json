@@ -1,6 +1,6 @@
 {
   "schema_versie": 2,
-  "bijgewerkt": "2026-12-27",
+  "bijgewerkt": "2026-12-30",
   "codelijsten": {
     "dieet": {
       "Ve": "vegetarisch",
@@ -3642,7 +3642,7 @@
         "vegetarisch"
       ],
       "basis": "brood",
-      "bron": "handgeschreven lijst 2 (stond er twee keer op: \"Geroosterde bloemkool\" en \"Geroosterde bloemkool met linzendahl en ei\"); recept: miljuschka.nl/dahl-met-geroosterde-bloemkool",
+      "bron": "handgeschreven lijst 2; recept: miljuschka.nl/dahl-met-geroosterde-bloemkool",
       "porties": 5,
       "bereidingstijd_min": 30,
       "bereidingstijd_max": 30,
@@ -3730,10 +3730,10 @@
         },
         {
           "naam": "naanbrood",
-          "hoeveelheid": 1,
+          "hoeveelheid": 2,
           "hoeveelheid_max": null,
           "eenheid": "pak",
-          "toelichting": null,
+          "toelichting": "4 naanbroden (2 per pak)",
           "groep": "hoofd",
           "voorraadkast": false
         },
@@ -3821,10 +3821,10 @@
       ],
       "stappen": [
         "Verwarm de oven voor op 220 °C. Snijd de bloemkool in roosjes, meng met wat olie en zout en rooster ca. 25 minuten tot ze zacht en bruin zijn.",
-        "Maak met de ui, knoflook, peper en gember een boemboe met de staafmixer. Fruit deze aan in de pan en voeg de tomatenpuree toe, tot een dikke pasta is ontstaan.",
+        "Pureer de ui, knoflook, rode peper en gember met de staafmixer tot een boemboe. Fruit de boemboe een paar minuten aan in de olie, voeg de tomatenpuree toe en bak tot een dikke pasta is ontstaan.",
         "Voeg de specerijen toe en bak kort tot ze geuren (niet laten verbranden).",
-        "Voeg groentebouillon en linzen toe en laat ca. 15 minuten pruttelen tot de linzen uit elkaar vallen.",
-        "Serveer de dahl met de geroosterde bloemkool, verse koriander en een partje citroen. Verwarm het naanbrood kort in de oven en serveer het erbij."
+        "Voeg groentebouillon en linzen toe en laat ca. 15 minuten zachtjes pruttelen tot de linzen uit elkaar vallen. Roer regelmatig, zodat de dahl niet aanbrandt.",
+        "Serveer de dahl met de geroosterde bloemkool, verse koriander en een partje citroen. Verwarm de 4 naanbroden kort in de oven en serveer ze erbij."
       ],
       "varianten": [],
       "status": "compleet",
@@ -3832,7 +3832,8 @@
         "dieet 'vegetarisch' (stond geen code bij)",
         "31-10-2026 samengevoegd met 'geroosterde-bloemkool-met-linzendahl-en-ei'; zonder ei (Bas)",
         "overgenomen uit Google Drive-doc (aanpassing Bas) op 2026-12-09: 5 personen, naanbrood, boemboe met staafmixer, oven 220 °C, status compleet",
-        "'peper' in de boemboe gelezen als 1 rode peper (verse); tomatenpuree zit nu in stap 2, niet nogmaals in stap 4"
+        "'peper' in de boemboe gelezen als 1 rode peper (verse); tomatenpuree zit nu in stap 2, niet nogmaals in stap 4",
+        "2026-12-30 (Bas): 'ei' uit de bronvermelding, 4 naanbroden = 2 pakken, boemboe pureren met staafmixer, dahl regelmatig roeren"
       ],
       "open_vragen": [],
       "te_controleren": true

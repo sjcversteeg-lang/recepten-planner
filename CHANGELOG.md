@@ -2,6 +2,13 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [0.9.5] – 2026-12-30
+
+Alleen receptgegevens.
+
+### Gewijzigd
+- *Geroosterde bloemkool met linzendahl*: 4 naanbroden (2 pakken van 2), boemboe van ui, knoflook, rode peper en gember met de staafmixer pureren en aanfruiten met de tomatenpuree, dahl regelmatig roeren zodat hij niet aanbrandt. 'Ei' uit de bronvermelding (zat er niet in).
+
 ## [0.9.4] – 2026-12-27
 
 Alleen receptgegevens.
